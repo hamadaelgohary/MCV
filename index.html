@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2545">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="التشطيب">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>خروج إنتاجية التشطيب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2545;--navy2:#13335f;--bg:#F4F6FA;--line:#dde4ee;--blue:#2F80ED;--green:#2E9E5B;--orange:#F2994A;--red:#D64545;--muted:#6b7a90;--text:#1b2a41}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px 'Cairo',Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:12px 18px;position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:19px;font-weight:900}
+header small{opacity:.8;display:block;font-size:12px}
+.hl{display:flex;align-items:center;gap:10px;font-size:12px}
+.hl .pill{background:rgba(255,255,255,.15);padding:5px 12px;border-radius:20px}
+main{max-width:1280px;margin:auto;padding:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;position:sticky;top:60px;background:var(--bg);z-index:20}
+nav button{white-space:nowrap;background:#fff;color:var(--navy);border:1px solid var(--line);font-weight:600}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+button,.btn{border:0;border-radius:9px;padding:9px 14px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:.15s}
+button:hover,.btn:hover{filter:brightness(1.1)}
+.secondary{background:#66798b}.danger{background:var(--red)}.green{background:var(--green)}.navy{background:var(--navy)}
+.panel{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(11,37,69,.08)}
+h2{font-size:16px;margin-bottom:12px;color:var(--navy);font-weight:700}
+h3{font-size:14px;margin:12px 0 6px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:14px;padding:13px 15px;border-top:4px solid var(--navy);box-shadow:0 1px 4px rgba(11,37,69,.08)}
+.stat b{display:block;font-size:30px;font-weight:900;color:var(--navy);line-height:1.1}
+.stat span{color:var(--muted);font-size:12px}
+.stat.g{border-top-color:var(--green)}.stat.b{border-top-color:var(--blue)}.stat.o{border-top-color:var(--orange)}.stat.r{border-top-color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bars .row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
+.bars .row span:first-child{width:90px;flex:none}
+.bars .track{flex:1;height:10px;background:#e8edf4;border-radius:6px;overflow:hidden}
+.bars .track i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.bars .row b{width:26px;text-align:left}
+.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cbd6e0;border-radius:8px;font:13px 'Cairo',Tahoma,Arial;background:#fff;min-height:38px;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input,.toolbar select{flex:1 1 150px;width:auto}
+.seg{display:flex;border-radius:9px;overflow:hidden;border:1px solid var(--line);flex:none}
+.seg button{border-radius:0;background:#fff;color:var(--navy);padding:8px 12px}
+.seg button.on{background:var(--navy);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border-radius:13px;padding:14px;box-shadow:0 1px 4px rgba(11,37,69,.1);border-right:6px solid var(--c,var(--navy));transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,37,69,.14)}
+.card.review{background:#fff9e8}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.bignum{font-size:34px;font-weight:900;color:var(--navy);line-height:1.05;overflow-wrap:anywhere}
+.sub{color:var(--muted);font-size:12px;margin:3px 0 8px}
+.badge{display:inline-block;color:#fff;background:var(--c,#66798b);padding:3px 10px;border-radius:14px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge.soft{background:#eaf0f7;color:var(--navy)}
+.badge.late,.badge.open{background:#fde4e2;color:#a02a2a}.badge.closed,.badge.okb{background:#dcf3e4;color:#17683b}
+.bar{height:8px;background:#e6eaf1;border-radius:6px;margin:10px 0 5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.chip{padding:5px 8px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;user-select:none;text-align:center}
+.s0{background:#eef1f6;color:#7a8699}.s1{background:#e3eeff;color:#1f5fc4}.s2{background:#e4f4ea;color:#1f7a45}
+.item{margin:4px 0;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+.item b{color:var(--muted);font-size:11px}
+.cardactions{display:flex;gap:6px;margin-top:10px}
+.cardactions button{padding:6px 10px;font-size:12px}
+.tablewrap{overflow:auto;border-radius:10px;border:1px solid var(--line);max-height:65vh}
+table{border-collapse:collapse;width:100%;min-width:1100px;background:#fff}
+th,td{border:1px solid var(--line);text-align:center;font-size:13px;padding:0}
+th{background:var(--navy);color:#fff;padding:10px 8px;position:sticky;top:0;z-index:2;cursor:pointer;white-space:nowrap}
+td{padding:2px}
+td input,td select{border:0;background:transparent;min-height:34px;text-align:center;padding:5px}
+td.n{font-weight:900;font-size:16px;color:var(--navy);padding:6px 10px}
+td.cell{cursor:pointer;font-weight:700;user-select:none;padding:8px 6px;white-space:nowrap}
+tr:hover td{background:#f3f7fd}
+.note{background:#fff4d6;border-radius:9px;padding:9px;font-size:12px;margin:9px 0}
+.muted{font-size:11.5px;color:var(--muted)}
+.hidden{display:none!important}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:10px 0}
+.metric{background:#f1f6fa;border:1px solid var(--line);border-radius:10px;padding:10px}
+.metric strong{display:block;font-size:24px;color:var(--navy)}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.numchip{background:#e8effb;color:#13335f;border:1px solid #c5d5f0;border-radius:10px;padding:6px 14px;font-size:22px;font-weight:900}.numchip.g{background:#e4f4ea;color:#17683b;border-color:#b9e0c8}
+.mchart{display:flex;direction:ltr;gap:3px;align-items:stretch;height:170px;margin:8px 0 12px;padding:4px;background:#f6f8fc;border-radius:10px}.mcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;min-width:0}.mcol i{display:block;width:100%;background:#2E9E5B;border-radius:4px 4px 0 0}.mv{font-weight:700;color:#17683b;height:14px}.md{color:#6b7a90;height:14px}
+.alertbar{background:#fde4e2;border:1px solid #f1a9a4;color:#8f1f1f;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}.alertbar div{padding:4px 0;cursor:pointer}
+.card.over{background:#fff1f0;animation:pulse 1.6s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(214,69,69,.25)}}
+.stat.click{cursor:pointer;transition:.15s}.stat.click:hover{transform:translateY(-2px)}.stat.active{outline:3px solid var(--navy);outline-offset:-1px}
+.numchip.r{background:#fde4e2;color:#a02a2a;border-color:#f1a9a4}.numchip.o{background:#fff1de;color:#a35a10;border-color:#f3cf9f}
+.step{display:flex;gap:10px;position:relative;padding:6px 0;align-items:flex-start}.dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:5px;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--c)}
+.step:not(:last-child)::before{content:"";position:absolute;right:6px;top:24px;bottom:-8px;width:2px;background:#cfd8e5}
+.sbody{font-size:13px;line-height:1.6}.gapline{font-size:11px;color:var(--muted);margin:-2px 24px 0 0;padding:0 0 2px}
+.path{font-weight:700;color:var(--navy);margin:2px 0 8px;direction:rtl}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.phase{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}.phase.on{border-color:var(--navy);background:#eef3fb}
+.pn{display:flex;gap:16px;margin-top:6px}.pn span{font-weight:900;font-size:20px;color:var(--navy)}.pn small{display:block;font-size:10px;font-weight:600;color:var(--muted)}.pn .red{color:#A64821}
+.issHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.issStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:12px}
+.issStat{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 1px 4px rgba(11,37,69,.08);border-top:4px solid var(--c,var(--navy))}
+.issStat b{display:block;font-size:26px;color:var(--c,var(--navy));line-height:1.1}.issStat span{font-size:12px;color:var(--muted)}
+.issFilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.issFilters input[type=search]{flex:1 1 180px}
+.icard{background:#fff;border:1px solid var(--line);border-right:6px solid var(--c);border-radius:13px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.icard .ih{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.icard .desc{background:#f7f9fc;border-radius:9px;padding:9px 10px;line-height:1.6;overflow-wrap:anywhere}
+.icard .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:11px}
+.icard .meta span{background:#eaf0f7;color:var(--navy);border-radius:12px;padding:3px 9px;font-weight:700}
+.icard .meta span.old{background:#fdebd9;color:#A64821}
+.photoPrev,.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.photoPrev .ph{position:relative}.photoPrev img{width:84px;height:84px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.photoPrev .ph button{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;padding:0;background:var(--red);color:#fff}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.photoBox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;align-items:center;justify-content:center;padding:12px}.photoBox img{max-width:100%;max-height:100%;border-radius:8px}
+.cmodal{position:fixed;inset:0;background:rgba(11,37,69,.6);z-index:98;display:flex;align-items:center;justify-content:center;padding:12px}
+.cpanel{background:#fff;border-radius:14px;padding:16px;width:100%;max-width:440px;max-height:92vh;overflow:auto}.cpanel input{width:100%;margin-bottom:8px}
+.testrow{display:flex;gap:8px;margin-top:10px}.testrow button{flex:1;min-height:48px;font-size:15px;font-weight:800;border-radius:11px}.testrow button.orange{background:#F2994A;color:#fff}
+.testbox{margin-top:10px;display:flex;flex-direction:column;gap:8px}.trow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f7f9fc;border-radius:10px;padding:8px}.tname{font-weight:800;flex:1 1 100%}.trow button{flex:1;min-height:44px;font-size:14px;font-weight:800;border-radius:10px}.trow button.orange{background:#F2994A;color:#fff}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:99}
+@media(max-width:800px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:600px){header{padding:10px 12px}nav{top:56px}main{padding:9px}.cards{grid-template-columns:1fr}.bignum{font-size:38px}.stat b{font-size:26px}}
+@media(max-width:600px){input,select,textarea{font-size:16px!important}button,.btn{min-height:42px}header{padding-top:max(10px,env(safe-area-inset-top))}body{padding-bottom:env(safe-area-inset-bottom)}.toast{bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(max-width:360px){.formgrid{grid-template-columns:1fr}}
+.alertbar{background:#fff3e8;border-color:#e8bc9e;color:#803d21}
+.card.over{background:#fff7ef;animation:none}
+.card.over .badge.open{background:#ffe5cf;color:#803d21}
+.toast.overrun{background:#803d21}
+.qbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.qbar select{flex:1 1 140px}.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.stc{border:1px solid #dde4ee;border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:8px}.stc.has{border-color:#2F80ED;background:#f5f9ff}.sth{display:flex;align-items:center;gap:8px}.sth b{font-size:22px;color:#0B2545;background:#e3eeff;border-radius:10px;padding:2px 12px}.sth span{flex:1;font-size:12px;color:#6b7a90}.brow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-radius:10px;padding:6px 8px;background:#fff;border:2px solid var(--c)}.brow b{font-size:18px}.brow .t{flex:1;font-size:13px;color:var(--c);font-weight:700}.sm{padding:6px 10px;font-size:13px;min-height:0}
+
+.instchk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--navy);margin:0 6px;white-space:nowrap}.instchk input{width:18px;height:18px;min-height:0;padding:0}.orange{background:#F2994A}.partsin{width:130px!important;flex:0 1 130px;display:inline-block;min-height:34px;padding:4px 8px}.partsin.sm{width:100px!important;min-height:28px;font-size:12px}
+.yel{background:#F2C94C!important;color:#3b2f00!important}.redb{background:#d64545!important;color:#fff!important}.sy{background:#F2C94C;color:#3b2f00}.sr{background:#fde4e2;color:#a02a2a}.badge.oky{background:#F2C94C;color:#3b2f00}
+html[data-theme=dark] .sy{background:#F2C94C;color:#3b2f00}html[data-theme=dark] .sr{background:#5a1f1f;color:#ffb4ae}
+/* ===== World-class polish layer ===== */
+:root{--r:16px;--sh1:0 1px 2px rgba(11,37,69,.06),0 4px 14px rgba(11,37,69,.06);--sh2:0 10px 30px rgba(11,37,69,.16);--surface:#fff;--surface2:#f7f9fc}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+header{backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 2px 18px rgba(11,37,69,.28)}
+.panel,.card,.stat,.stc,.issStat,.icard,.phase{border-radius:var(--r);box-shadow:var(--sh1)}
+.card:hover,.stat.click:hover{box-shadow:var(--sh2)}
+button,.btn{box-shadow:0 1px 2px rgba(0,0,0,.12);letter-spacing:.1px}
+button:active,.btn:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.chip:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}
+nav{scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to left,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+nav::-webkit-scrollbar{display:none}
+nav button{border-radius:999px;padding:8px 16px}
+nav button.active{box-shadow:0 4px 12px rgba(11,37,69,.3)}
+.page{animation:pgin .25s ease both}@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stat b,.bignum{letter-spacing:-.5px}
+#netBar{position:fixed;top:0;left:0;right:0;z-index:120;background:#803d21;color:#fff;text-align:center;padding:6px;font-weight:700;font-size:13px;transform:translateY(-100%);transition:.3s}
+#netBar.on{transform:none}
+.themeBtn,.instBtn{background:rgba(255,255,255,.15)!important;border:0;color:#fff;border-radius:20px;padding:5px 12px;min-height:0!important;box-shadow:none}
+#toTop{position:fixed;bottom:18px;right:16px;z-index:60;width:44px;height:44px;border-radius:50%;padding:0;background:var(--navy);opacity:0;pointer-events:none;transition:.25s}
+#toTop.on{opacity:.9;pointer-events:auto}
+.skip{position:absolute;right:-999px;top:0;background:#fff;color:#000;padding:8px;z-index:200}.skip:focus{right:8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.hidePrint{display:none!important}#report h3{font-size:18px}#report .nums,#report .numchips{font-size:22px}header,nav,.actions,.toolbar,#toTop,#netBar,.cardactions{display:none!important}body{background:#fff}.panel{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+/* dark mode */
+html[data-theme=dark]{--bg:#0d1420;--line:#25324a;--text:#e6ecf5;--muted:#93a3ba;--navy:#9cc0ff;--navy2:#1a2a47;--surface:#152033;--surface2:#1b2840;color-scheme:dark}
+html[data-theme=dark] header{background:linear-gradient(135deg,#0a1830,#14284a);color:#fff}
+html[data-theme=dark] header h1,html[data-theme=dark] header small{color:#fff}
+html[data-theme=dark] .panel,html[data-theme=dark] .card,html[data-theme=dark] .stat,html[data-theme=dark] .stc,html[data-theme=dark] .issStat,html[data-theme=dark] .icard,html[data-theme=dark] .phase,html[data-theme=dark] table,html[data-theme=dark] nav button,html[data-theme=dark] .seg button,html[data-theme=dark] .brow,html[data-theme=dark] .cpanel{background:var(--surface);color:var(--text)}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background:var(--surface2);color:var(--text);border-color:var(--line)}
+html[data-theme=dark] nav{background:var(--bg)}
+html[data-theme=dark] nav button.active,html[data-theme=dark] .seg button.on{background:#2F80ED;color:#fff;border-color:#2F80ED}
+html[data-theme=dark] .navy{background:#2a4a85}
+html[data-theme=dark] .card.review{background:#2a2614}html[data-theme=dark] .card.over{background:#3a2316}
+html[data-theme=dark] .phase.on{background:#1d2f52}html[data-theme=dark] .stc.has{background:#162744}
+html[data-theme=dark] .alertbar{background:#3a2316;border-color:#7a4a2c;color:#ffd2b3}
+html[data-theme=dark] .icard .desc,html[data-theme=dark] .trow,html[data-theme=dark] .metric,html[data-theme=dark] .mchart{background:var(--surface2)}
+html[data-theme=dark] .bignum,html[data-theme=dark] .stat b,html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] td.n,html[data-theme=dark] .metric strong,html[data-theme=dark] .sth b,html[data-theme=dark] .pn span,html[data-theme=dark] .path{color:#cfe0ff}
+html[data-theme=dark] .sth b{background:#1d2f52}
+html[data-theme=dark] tr:hover td{background:#1b2840}html[data-theme=dark] td,html[data-theme=dark] th{border-color:var(--line)}
+html[data-theme=dark] .badge.soft,html[data-theme=dark] .icard .meta span{background:#22324f;color:#cfe0ff}
+html[data-theme=dark] .note{background:#3a3217;color:#ffe9a8}
+html[data-theme=dark] .s0{background:#22304a;color:#9fb0c8}html[data-theme=dark] .s1{background:#1d3560;color:#a9c8ff}html[data-theme=dark] .s2{background:#16382a;color:#8fe0b2}
+html[data-theme=dark] .numchip{background:#1d2f52;color:#cfe0ff;border-color:#2b4478}
+html[data-theme=dark] .bars .track{background:#22304a}
+
+.mtable{width:100%;table-layout:fixed;border-collapse:collapse;min-width:560px}.mtable th,.mtable td{border:1px solid #d5dde8;padding:7px 6px;text-align:center;font-size:14px}.mtable th{background:#0B2545;color:#fff}.mtable tbody tr:nth-child(even){background:#f5f8fc}.mtable tr.fri{background:#fff4e0!important}.mtable tr.best{background:#e6f6ec!important}.mtable td.nl{text-align:right;line-height:1.7;word-break:break-word}.mtable tfoot td{background:#eaf0f8;font-weight:700}.printOnlyM{display:none}
+@media print{@page{size:A4;margin:12mm}.tablewrap{overflow:visible!important}.mtable{min-width:0!important;font-size:12px}.mtable th,.mtable td{font-size:12px;padding:4px 4px;color:#000!important}.mtable th{background:#0B2545!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.mtable tr.fri,.mtable tr.best,.mtable tfoot td,.mtable tbody tr:nth-child(even){-webkit-print-color-adjust:exact;print-color-adjust:exact}.mtable thead{display:table-header-group}.mtable tfoot{display:table-row-group}.mtable tr{page-break-inside:avoid;break-inside:avoid}#monthly .panel{box-shadow:none!important;border:0!important;padding:0!important}#monthly h2{display:block;text-align:center;font-size:20px}#monthly .metrics{break-inside:avoid}#monthly .mchart{break-inside:avoid}}
+.repLogo{display:block;max-height:80px;max-width:240px;margin:0 auto 10px;object-fit:contain}
+@media print{.repLogo{max-height:90px;max-width:260px;margin:0 auto 8px}.logoUp,.logoDel{display:none!important}}
+.numrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.locTag{display:inline-block;background:#FFF1C2;color:#6b4a00;border:1px solid #F2C94C;border-radius:999px;padding:4px 12px;font-weight:700;font-size:16px;line-height:1.3;max-width:100%;word-break:break-word}
+#busTableWrap{max-height:70vh;overflow:auto;border:1px solid #d5dde8;border-radius:12px}#busTableWrap table{width:100%;border-collapse:separate;border-spacing:0;min-width:900px}#busTableWrap th{position:sticky;top:0;z-index:2;background:#0B2545;color:#fff;font-size:13px;padding:10px 8px;white-space:nowrap;cursor:pointer}#busTableWrap td{padding:8px;border-bottom:1px solid #e6ecf3;font-size:14px;vertical-align:middle}#busTableWrap tbody tr:nth-child(even){background:#f6f9fc}#busTableWrap tbody tr:hover{background:#eaf2fb}#busTableWrap td.sticky{position:sticky;right:0;background:inherit;font-weight:800;font-size:16px;box-shadow:-2px 0 0 #e6ecf3}#busTableWrap td.nl{max-width:220px;word-break:break-word}.stPill{display:inline-block;padding:3px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:700;font-size:13px;border:1px solid var(--c);white-space:nowrap}
+@media print{#busTableWrap{max-height:none;overflow:visible;border:0}#busTableWrap table{min-width:0;font-size:11px}#busTableWrap th{position:static;background:#0B2545!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#busTableWrap tr{break-inside:avoid}}
+body.lv1 #newMonth,body.lv1 #wipeAll,body.lv1 #wipeFull,body.lv1 #wipePw,body.lv1 #supPw,body.lv1 #ckdReset,body.lv1 #holAdd,body.lv1 #holReset,body.lv1 #issueToggle,body.lv1 [onclick*="bdiOk("],body.lv1 [onclick*="bdiBack("],body.lv1 [onclick*="bdiUndo("],body.lv1 [onclick*="ckdOkSet("],body.lv1 [onclick*="ok11Set("],body.lv1 [onclick*="qokSet("],body.lv1 [onclick*="setQual("],body.lv1 [onclick*="regCloseIssue("],body.lv1 [onclick*="regReopenIssue("],body.lv1 [onclick*="closeIssue("],body.lv1 [onclick*="delIssue("],body.lv1 [onclick*="editIssue("],body.lv1 [onclick*="regEditIssue("],body.lv1 [onclick*="ckdDel("],body.lv1 [onclick*="delBus("],body.lv1 [onclick*="holDel("],body.lv1 [onclick*="editBus("],body.lv1 [onclick*="sendTest("],body.lv1 [onclick*="testSet("],body.lv1 [onclick*="bdiSend("],body.lv1 [onclick*="setLoc("],body.lv1 [onclick*="partsSet("],body.lv1 [onclick*="partsInstalled("],body.lv1 [onclick*="setStT("],body.lv1 nav button[data-page="backup"]{display:none!important}
+body.lv0 #newMonth,body.lv0 #wipeAll,body.lv0 #wipeFull,body.lv0 #wipePw,body.lv0 #supPw,body.lv0 #ckdReset,body.lv0 #holAdd,body.lv0 #holReset,body.lv0 #issueToggle,body.lv0 #qGo,body.lv0 #busSaveOpen,body.lv0 #ckdAdd,body.lv0 [onclick*="bdiOk("],body.lv0 [onclick*="bdiBack("],body.lv0 [onclick*="bdiUndo("],body.lv0 [onclick*="ckdOkSet("],body.lv0 [onclick*="ok8Set("],body.lv0 [onclick*="ok11Set("],body.lv0 [onclick*="qokSet("],body.lv0 [onclick*="setQual("],body.lv0 [onclick*="regCloseIssue("],body.lv0 [onclick*="regReopenIssue("],body.lv0 [onclick*="closeIssue("],body.lv0 [onclick*="delIssue("],body.lv0 [onclick*="editIssue("],body.lv0 [onclick*="regEditIssue("],body.lv0 [onclick*="ckdDel("],body.lv0 [onclick*="delBus("],body.lv0 [onclick*="holDel("],body.lv0 [onclick*="editBus("],body.lv0 [onclick*="sendTest("],body.lv0 [onclick*="testSet("],body.lv0 [onclick*="bdiSend("],body.lv0 [onclick*="setLoc("],body.lv0 [onclick*="partsSet("],body.lv0 [onclick*="partsInstalled("],body.lv0 [onclick*="setStT("],body.lv0 [onclick*="exitNow("],body.lv0 [onclick*="nextStation("],body.lv0 [onclick*="quickNext("],body.lv0 [onclick*="delMove("],body.lv0 nav button[data-page="backup"]{display:none!important}
+#roleBtn.lv0{background:#7a5b00;color:#fff}#roleBtn.lv1{background:#1f6f43;color:#fff}#roleBtn.lv2{background:#7B61FF;color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#home">تخطي إلى المحتوى</a><div id="netBar" role="status">⚠ لا يوجد اتصال — البيانات تُحفظ على جهازك وتتزامن عند عودة الإنترنت</div>
+<header>
+<div><h1>🚌 خروج إنتاجية التشطيب</h1><small>الباصات · المحطات · الجودة · التقرير اليومي</small></div>
+<div class="hl"><button type="button" class="pill" id="roleBtn" style="border:0;cursor:pointer;min-height:0">🛡 مشرف</button><span class="pill" id="hdate"></span><span class="pill" id="hsave">✔ جاهز</span><button type="button" class="pill" id="cloudBtn" style="border:0;cursor:pointer;min-height:0">☁ ربط الفريق</button></div>
+</header>
+<main>
+<nav>
+<button class="active" data-page="home">📊 الرئيسية</button>
+<button data-page="ai">🤖 التحليل الذكي</button>
+<button data-page="buses">➕ إضافة باص</button>
+<button data-page="moves">🏭 لوحة المحطات</button>
+<button data-page="registry">📒 سجل الباصات</button>
+<button data-page="issues">⚠ النواقص</button>
+<button data-page="ckd">🚌 CKD وتشطيب</button>
+<button data-page="tests">🛣️ قسم الاختبارات</button>
+<button data-page="bdi">📤 الاستلام النهائي</button>
+<button data-page="bdi2">📦 قسم BDI</button>
+<button data-page="reports">📄 التقرير اليومي</button>
+<button data-page="monthly">🗓 التقرير الشهري</button>
+<button data-page="share">📲 مشاركة التطبيق</button>
+<button data-page="backup">💾 النسخ الاحتياطي</button>
+</nav>
+
+<section id="home" class="page">
+<div id="paintAlerts"></div><div id="alertBox"></div>
+<button type="button" id="notifBtn" class="secondary hidden" style="margin-bottom:12px">🔔 تفعيل تنبيهات التجاوز</button>
+<div class="stats" id="stats"></div>
+<details style="margin:12px 0"><summary>أداء المحطات اليوم</summary><div id="stationKpi"></div></details>
+<div id="statDetail"></div>
+<p class="muted" style="margin:-4px 0 12px">اضغط على أي مربع لعرض أرقام الباصات الموجودة فيه.</p>
+<div class="two">
+<div class="panel"><h2>الباصات حسب الموديل</h2><div class="bars" id="modelBars"></div></div>
+<div class="panel"><h2>التأخير حسب المحطة</h2><div class="bars" id="stationBars"></div></div>
+</div>
+<div class="panel"><h2>آخر الحركات</h2><div id="recent" class="cards"></div></div>
+<div class="panel" style="border:1px solid #f1c0c0"><h2>📅 شهر جديد / 🗑 حذف</h2><p class="muted"><b>بدء شهر جديد:</b> يحفظ ملخص التقرير الشهري ثم يبدأ إنتاجية نظيفة. · يحذف كل أرقام الباصات مع حركاتها ونواقصها، ويحتاج كلمة مرور و3 تأكيدات. تُنزَّل نسخة احتياطية تلقائيًا قبل الحذف.</p><div class="actions"><button type="button" class="navy" id="newMonth">📅 بدء شهر جديد</button><button type="button" class="redb" id="wipeAll">🗑 حذف جميع أرقام الباصات</button><button type="button" class="redb" id="wipeFull">🗑 حذف كل البيانات والتقارير</button><button type="button" class="secondary" id="supPw">🔑 كلمة مرور المشرف</button><button type="button" class="secondary" id="wipePw">🔑 كلمة مرور المدير</button></div></div>
+</section>
+
+
+<section id="ai" class="page hidden">
+  <div class="panel" style="background:linear-gradient(135deg,#0B2545,#174477);color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h2 style="color:#fff;margin-bottom:4px">🤖 مساعد تحليل إنتاج MCV</h2>
+      <p style="font-size:12px;opacity:.9">تحليل تلقائي لبيانات الباصات وحركات المحطات والتأخيرات المسجلة.</p></div>
+      <button type="button" id="runAiAnalysis" class="green">🔄 تحديث التحليل</button>
+    </div>
+    <p id="aiUpdated" style="font-size:11px;opacity:.8;margin-top:8px">يعتمد التحليل على البيانات المحفوظة في هذا البرنامج.</p>
+  </div>
+  <div class="stats" id="aiStats"></div>
+  <div class="two">
+    <div class="panel"><h2>📍 المحطات الأكثر تأخيرًا — آخر 7 أيام</h2><div id="aiStationRanking"></div></div>
+    <div class="panel"><h2>🚨 تنبيهات تحتاج تدخل</h2><div id="aiAlerts"></div></div>
+  </div>
+  <div class="panel"><h2>🧠 توصيات تحسين الإنتاج</h2><div id="aiRecommendations"></div></div>
+  <div class="panel"><h2>📊 تفاصيل أداء المحطات — آخر 7 أيام</h2><div class="tablewrap"><table style="min-width:650px"><thead><tr><th>المحطة</th><th>حركات مكتملة</th><th>متوسط الزمن</th><th>حركات متأخرة</th><th>نسبة التأخير</th></tr></thead><tbody id="aiStationTable"></tbody></table></div>
+  <p class="muted" style="margin-top:8px">ملاحظة: لا تدخل الحركات المفتوحة في حساب المتوسط أو نسبة التأخير. يعتمد تحديد التأخير على الهدف المسجل لكل حركة.</p></div>
+</section>
+
+<section id="buses" class="page hidden">
+<div class="panel">
+<h2 id="busHeading">إضافة باص</h2>
+<form id="busForm"><input type="hidden" id="busId">
+<div class="formgrid">
+<div><label>رقم الباص *</label><input id="busCode" required autocomplete="off"><div id="busDup" class="muted"></div></div>
+<div><label>الموديل</label><input id="busModel" list="modelList"><div id="modelChips" class="chips" style="margin-top:6px"></div></div>
+<div style="grid-column:1/-1"><label style="display:flex;gap:8px;align-items:center"><input id="busEnter1" type="checkbox" checked style="width:auto"> إدخال الباص المحطة 1 الآن (بالوقت الحالي)</label></div>
+<details id="busMore" style="grid-column:1/-1"><summary class="muted" style="cursor:pointer">تفاصيل إضافية (اختياري)</summary>
+<div class="formgrid" style="margin-top:10px">
+<div><label>رقم المحطة (1 – 11)</label><input id="busStation" type="number" min="1" max="11" inputmode="numeric"></div>
+<div><label>تاريخ الإنتاج</label><input id="busDate" type="date"></div>
+<div><label>تاريخ التسليم</label><input id="busDeliv" type="date"></div>
+<div><label>الجودة</label><select id="busQual"><option>جيد</option><option>ممتاز</option><option>مرفوض</option></select></div>
+<div><label>الحالة</label><select id="busStatus"><option>قيد الإنتاج</option><option>في الاختبارات</option><option>متوقفة</option><option>مكتملة</option></select></div>
+<div style="grid-column:span 2"><label>ملاحظات</label><input id="busNote"></div>
+</div></details>
+</div>
+<datalist id="modelList"></datalist>
+<div class="actions"><button>💾 حفظ وإضافة آخر</button><button type="button" class="navy" id="busSaveOpen">حفظ وفتح السجل</button><button type="button" class="secondary hidden" id="busCancel">إلغاء</button></div>
+</form></div>
+<div class="panel"><h2>🕘 آخر الباصات المضافة</h2><div id="busRecent" class="cards"></div></div>
+</section>
+
+<section id="registry" class="page hidden">
+<div class="panel"><h2>سجل الباصات</h2>
+<div class="toolbar">
+<input id="busSearch" placeholder="🔍 بحث بالرقم أو الموديل أو الملاحظات">
+<select id="busStatusFilter"><option value="">كل الحالات</option><option>قيد الإنتاج</option><option>في الاختبارات</option><option>متوقفة</option><option>مكتملة</option></select>
+<select id="busModelFilter"><option value="">كل الموديلات</option></select>
+<select id="busQualFilter" hidden style="display:none"><option value="">كل الجودة</option></select>
+<button type="button" id="busIssOnly" class="secondary">⚠ بها نواقص مفتوحة</button>
+<div class="seg"><button type="button" id="vCards" class="on">بطاقات</button><button type="button" id="vTable">جدول</button></div>
+<button type="button" class="green" id="busCsv">⬇ CSV</button>
+</div>
+<div id="busCards" class="cards"></div>
+<div id="busTableWrap" class="tablewrap hidden"><table><thead id="busHead"></thead><tbody id="busBody"></tbody></table></div>
+<p class="muted" style="margin-top:8px">في الجدول: عدّل أي خانة مباشرة، واضغط على عنوان العمود للترتيب.</p>
+</div>
+</section>
+
+<section id="moves" class="page hidden">
+<div class="panel"><h2>⚡ لوحة المحطات</h2><div class="qbar"><select id="qBus"></select><select id="qSt"></select><button type="button" class="green" id="qGo">▶ إدخال الآن</button></div><div id="board" class="board"></div></div>
+<div class="panel"><details><summary><h2 style="display:inline">📅 أيام الإجازة والأعياد</h2> <span class="muted">(الجمعة إجازة أسبوعية دائمًا — لا يُحسب زمنها ولا يُسمح بالتحريك فيها)</span></summary>
+<div class="toolbar" style="margin-top:10px"><input id="holDate" type="date"><button type="button" id="holAdd">➕ إضافة يوم إجازة</button><button type="button" class="secondary" id="holReset">↺ استعادة القائمة الافتراضية</button></div><div id="holList" class="nums"></div>
+<p class="muted">القائمة تتضمن الأعياد الثابتة وأعياد 2027 المتوقعة؛ عدّل الفطر والأضحى وغيرهما بعد إعلان التواريخ الرسمية.</p></details></div>
+<div class="panel" id="movesHistoryPanel" hidden style="display:none"><h2>حركة المحطات</h2><div class="toolbar">
+<div style="flex:1 1 150px"><label>تاريخ الدخول</label><input id="moveDateFilter" type="date"></div>
+<div style="flex:1 1 150px"><label>الباص</label><select id="moveBusFilter"><option value="">كل الباصات</option></select></div>
+<div style="flex:1 1 150px"><label>النتيجة</label><select id="moveResFilter"><option value="">الكل</option><option value="late">متأخرة</option><option value="ok">ضمن الهدف</option><option value="over">🚨 تجاوز المحطة</option><option value="run">قيد التنفيذ</option></select></div>
+</div><div id="phases" class="phases"></div>
+<div class="note">① المحطات من 1 إلى 8 مجموعة مستقلة، والمحطة 8 مراجعة جودة. ② المحطات من 9 إلى 11 مجموعة مستقلة، والمحطة 11 مراجعة جودة وخروج نهائي.</div><div class="toolbar"><div class="seg"><button type="button" id="mvList" class="on">🗂 الحركات</button><button type="button" id="mvJourney">🔗 رحلة الباص بين المحطات</button></div></div>
+<div id="moveCards" class="cards"></div><div id="journeyCards" class="cards hidden"></div></div>
+</section>
+
+<section id="issues" class="page hidden">
+<div class="issHead"><div><h2 style="margin:0">⚠ النواقص</h2><div class="muted">متابعة نواقص الباصات حتى الإغلاق</div></div><button type="button" id="issueToggle" class="navy">➕ إضافة نقص</button></div>
+<div class="issStats" id="issueStats"></div>
+<div class="panel hidden" id="issueFormPanel">
+<h2 id="issueHeading">تسجيل نقص</h2>
+<form id="issueForm"><input type="hidden" id="issueId">
+<div class="formgrid">
+<div><label>الباص *</label><select id="issueBus" required></select></div>
+<div><label>رقم المحطة (1 – 11)</label><input id="issueStation" type="number" min="1" max="11" inputmode="numeric"></div>
+<div><label>تاريخ التسجيل *</label><input id="issueDate" type="date" required></div>
+<div><label>الحالة</label><select id="issueStatus"><option>مفتوحة</option><option>مغلقة</option></select></div>
+<div><label>كود النقص / القطعة</label><input id="issueCode" placeholder="مثال: A-1024" autocomplete="off"></div>
+<div style="grid-column:1/-1"><label>صور النقص (حتى 3)</label><label class="btn navy" style="cursor:pointer">📷 إضافة صورة<input id="issuePhotoIn" type="file" accept="image/*" multiple hidden></label><div id="issuePhotoPrev" class="photoPrev"></div></div>
+<div style="grid-column:1/-1"><label>وصف النقص *</label><textarea id="issueDescription" rows="3" required placeholder="اكتب النقص بالتفصيل..." style="width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:9px"></textarea></div>
+</div><div class="actions"><button>💾 حفظ النقص</button><button type="button" class="secondary" id="issueCancel">إلغاء</button></div>
+</form></div>
+<div class="panel"><div class="issFilters">
+<input id="issueSearch" type="search" placeholder="🔍 بحث برقم الباص أو الكود أو الوصف">
+<input id="issueDateFilter" type="date" title="التاريخ">
+<div class="seg" id="issueSeg"><button type="button" data-s="" class="on">الكل</button><button type="button" data-s="مفتوحة">مفتوحة</button><button type="button" data-s="مغلقة">مغلقة</button></div>
+</div><div id="issueCards" class="cards" style="margin-top:12px"></div></div>
+</section>
+<div id="cloudModal" class="cmodal hidden"><div class="cpanel">
+<h2>☁ ربط الفريق</h2><div class="muted" id="cloudState" style="margin-bottom:8px"></div>
+<label>رابط المشروع (Project URL)</label><input id="cUrl" dir="ltr" placeholder="https://xxxx.supabase.co" autocomplete="off">
+<label>المفتاح العام (Publishable / anon key)</label><input id="cKey" dir="ltr" autocomplete="off">
+<label>بريد حساب الفريق</label><input id="cMail" dir="ltr" value="team@mcv.local" autocomplete="off">
+<label>كلمة سر الفريق</label><input id="cPass" type="password" autocomplete="current-password">
+<div class="actions"><button type="button" id="cConnect">🔗 ربط ومزامنة</button><button type="button" id="cSyncNow" class="green hidden">🔄 مزامنة الآن</button><button type="button" id="cOut" class="danger hidden">قطع الربط</button><button type="button" id="cClose" class="secondary">إغلاق</button></div>
+</div></div>
+<div id="photoBox" class="photoBox hidden"></div>
+
+<section id="tests" class="page hidden">
+<div class="issHead"><div><h2 style="margin:0">🛣️ قسم الاختبارات</h2><div class="muted">أرسل الباص للاختبارات وسجّل النتيجة</div></div></div>
+<div class="issStats" id="testStats"></div>
+<div class="panel"><h2>🛣️ في الاختبارات الآن</h2><div id="testNow" class="cards"></div></div>
+<div class="panel"><h2>➕ إرسال باص</h2><input id="testSearch" type="search" placeholder="🔍 ابحث برقم الباص أو الموديل أو المكان" style="width:100%;margin-bottom:10px"><div id="testReady" class="cards"></div></div>
+<div class="panel"><h2>📋 آخر النتائج</h2><div id="testDone" class="cards"></div></div>
+</section>
+
+<section id="bdi" class="page hidden">
+<div class="issHead"><div><h2 style="margin:0">📤 الاستلام النهائي</h2><div class="muted">أرسل الباص إلى الاستلام النهائي وسجّل استلامه</div></div></div>
+<div class="issStats" id="bdiStats"></div>
+<div class="panel"><h2>📤 في الاستلام النهائي الآن</h2><div id="bdiNow" class="cards"></div></div>
+<div class="panel"><h2>➕ إرسال باص <span class="muted">(الباصات التي أنهت الاختبارات بنجاح فقط)</span></h2><input id="bdiSearch" type="search" placeholder="🔍 ابحث برقم الباص أو الموديل أو المكان" style="width:100%;margin-bottom:10px"><div id="bdiReady" class="cards"></div></div>
+<div class="panel"><h2>📋 آخر العمليات</h2><div id="bdiDone" class="cards"></div></div>
+</section>
+
+<section id="ckd" class="page hidden">
+<div class="issHead"><div><h2 style="margin:0">🚌 CKD وتشطيب</h2><div class="muted">الباصات بعد OK جودة محطة 11 — رقم الباص والموديل فقط</div></div></div>
+<div class="issStats" id="ckdStats"></div>
+<div class="panel"><h2>📊 إجمالي الخروج من محطة 11 حسب الموديل</h2><div class="issStats" id="ckdModels"></div><div class="actions"><button type="button" class="redb" id="ckdReset">🗑 حذف الإجمالي</button></div></div>
+<div class="panel"><h2>➕ إضافة باص</h2>
+<div class="actions" style="flex-wrap:wrap;gap:8px"><input id="ckdCode" list="ckdBuses" placeholder="رقم الباص" inputmode="numeric" style="flex:1;min-width:120px"><input id="ckdModel" placeholder="الموديل" style="flex:1;min-width:120px"><button type="button" class="yel" id="ckdAdd">➕ إضافة</button></div>
+<datalist id="ckdBuses"></datalist></div>
+<div class="panel"><h2>📋 الباصات <span class="muted" id="ckdCount"></span></h2><input id="ckdSearch" type="search" placeholder="🔍 ابحث بالرقم أو الموديل أو المكان" style="width:100%;margin-bottom:10px"><div id="ckdList" class="cards"></div></div>
+</section>
+
+<section id="bdi2" class="page hidden">
+<div class="issHead"><div><h2 style="margin:0">📦 قسم BDI</h2><div class="muted">إرسال الباصات المعتمدة (OK الاستلام النهائي) إلى قسم BDI</div></div></div>
+<div class="issStats" id="bdi2Stats"></div>
+<input id="bdi2Search" type="search" placeholder="🔍 ابحث بالرقم أو الموديل أو المكان" style="width:100%;margin-bottom:10px">
+<div class="panel"><h2>📤 جاهزة للإرسال</h2><div id="bdi2Ready" class="cards"></div></div>
+<div class="panel"><h2>📦 تم الإرسال إلى BDI</h2><div id="bdi2List" class="cards"></div></div>
+</section>
+
+<section id="share" class="page hidden">
+<div class="panel"><h2>📲 مشاركة التطبيق</h2>
+<label>رابط التطبيق</label><input id="shUrl" style="width:100%" dir="ltr" inputmode="url">
+<div class="actions"><button type="button" class="green" id="shSend">📤 مشاركة الرابط</button><button type="button" class="navy" id="shCopy">📋 نسخ الرابط</button></div>
+<div style="text-align:center;margin:14px 0"><canvas id="shQr" style="max-width:260px;width:100%;image-rendering:pixelated;border:1px solid #dde4ee;border-radius:12px"></canvas><div class="muted" id="shQrNote">يمسحه الزميل بكاميرا الموبايل لفتح التطبيق</div></div></div>
+<div class="panel"><h2>📥 طريقة التثبيت على الموبايل</h2>
+<h3>أندرويد (Chrome)</h3><ol class="muted"><li>افتح الرابط في Chrome.</li><li>اضغط قائمة الثلاث نقاط ⋮.</li><li>اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» ثم أكّد.</li></ol>
+<h3>آيفون (Safari)</h3><ol class="muted"><li>افتح الرابط في Safari.</li><li>اضغط زر المشاركة (المربع والسهم).</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol>
+<h3>بعد التثبيت</h3><p class="muted">اضغط «☁ ربط الفريق» في أعلى التطبيق وأدخل Project URL والمفتاح العام وكلمة سر الفريق، حتى تظهر نفس البيانات على كل الأجهزة. بدون الربط يرى الزميل تطبيقاً فارغاً.</p></div>
+</section>
+
+<section id="reports" class="page hidden">
+<div class="panel"><img class="repLogo" alt="شعار الشركة" style="display:none"><h2>التقرير اليومي</h2><div class="formgrid">
+<div><label>تاريخ التقرير</label><input id="reportDate" type="date"></div>
+<div style="grid-column:span 2"><label>بريد المديرين (اختياري)</label><input id="managerEmails" placeholder="manager@example.com"></div>
+</div><div class="actions"><button type="button" id="refreshReport">تحديث التقرير</button><button type="button" class="green" id="pdfShare">📤 مشاركة PDF</button><button type="button" class="navy" id="pdfDown">⬇ تنزيل PDF</button><a class="btn secondary" id="sendReport" href="#">✉ إرسال بالبريد</a><button type="button" class="navy" id="copyNums">📋 نسخ التقرير</button><button type="button" class="secondary" onclick="window.print()">🖨 طباعة</button><button type="button" class="secondary logoUp">🖼 شعار الشركة</button><button type="button" class="secondary logoDel">✖ حذف الشعار</button></div><div id="report"></div></div>
+<div class="panel"><h2>🗂 سجل كل الباصات الخارجة <span class="muted" id="ckdLogCount"></span></h2><div class="muted" style="margin-bottom:8px">محفوظ دائمًا — أرقام الباصات وعدّاد كل موديل، ولا يتأثر بزر حذف الإجمالي</div><input id="ckdLogSearch" type="search" placeholder="🔍 ابحث بالرقم أو الموديل" style="width:100%;margin-bottom:10px"><div class="actions" style="margin-bottom:8px"><button type="button" class="green" id="ckdLogXls">⬇ تصدير إلى Excel</button></div><div id="ckdLog"></div></div>
+</section>
+
+<section id="monthly" class="page hidden">
+<div class="panel"><img class="repLogo" alt="شعار الشركة" style="display:none"><h2>التقرير الشهري</h2><div class="formgrid"><div><label>الشهر</label><input id="monthPick" type="month"></div></div>
+<div class="actions"><button type="button" class="navy" id="monthCopy">📋 نسخ الملخص</button><button type="button" class="green" id="monthCsv">⬇ CSV</button><button type="button" class="secondary" onclick="window.print()">🖨 طباعة / حفظ PDF</button><button type="button" class="secondary logoUp">🖼 شعار الشركة</button><button type="button" class="secondary logoDel">✖ حذف الشعار</button></div>
+<div id="monthReport"></div></div>
+</section>
+
+<section id="backup" class="page hidden">
+<div class="panel"><h2>النسخ الاحتياطي</h2><p>صدّر البيانات كملف JSON أو استورد نسخة سابقة. الاستيراد يستبدل البيانات الحالية.</p>
+<div class="actions"><button type="button" id="exportData">⬇ تنزيل نسخة JSON</button><label class="btn secondary" for="importData">⬆ استيراد JSON</label><input class="hidden" type="file" id="importData" accept=".json,application/json"></div>
+<p class="muted" style="margin-top:10px">البيانات محفوظة على هذا المتصفح. لنقلها لجهاز آخر، صدّر نسخة JSON ثم استوردها هناك.</p></div>
+</section>
+<p class="muted">تُحفظ البيانات تلقائيًا محليًا — المفتاح: MCV_PRODUCTION_DATA</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const $=x=>document.getElementById(x),KEY="MCV_PRODUCTION_DATA";
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||{buses:[],movements:[],issues:[]}}catch{db={buses:[],movements:[],issues:[]}}
+for(const k of ["buses","movements","issues"])if(!Array.isArray(db[k]))db[k]=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const name=id=>db.buses.find(b=>b.id===id)?.code||"باص محذوف";
+const DEF_HOL=["2027-01-07","2027-01-25","2027-03-09","2027-03-10","2027-03-11","2027-04-25","2027-05-01","2027-05-03","2027-05-16","2027-05-17","2027-05-18","2027-07-23","2027-10-06"];
+const holidays=()=>Array.isArray(db.holidays)?db.holidays:(db.holidays=DEF_HOL.slice());
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const isOff=d=>d.getDay()===5||holidays().includes(ymd(d));
+const duration=(a,b)=>{if(!a||!b)return null;const A=new Date(a),B=new Date(b);if(!Number.isFinite(+A)||!Number.isFinite(+B)||B<A)return null;
+ let tot=0;const d=new Date(A.getFullYear(),A.getMonth(),A.getDate());
+ for(let i=0;d<=B&&i<400;i++,d.setDate(d.getDate()+1)){const ws=new Date(d.getFullYear(),d.getMonth(),d.getDate(),8,0),we=new Date(d.getFullYear(),d.getMonth(),d.getDate(),16,0),s0=Math.max(+A,+ws),e0=Math.min(+B,+we);if(e0>s0&&!isOff(d))tot+=(e0-s0)/60000}
+ return Math.round(tot)};
+const dateOf=x=>(x||"").slice(0,10);
+const fmt=x=>x?new Date(x).toLocaleString("ar"):"—";
+const SC={"قيد الإنتاج":["#2F80ED","⚙"],"في الاختبارات":["#7B61FF","🛣️"],"متوقفة":["#D64545","⛔"],"مكتملة":["#2E9E5B","✔"]};
+const PARTS=[],SL=[];
+const norm=b=>{b.deliv=b.deliv||(b.bdi&&b.bdi.ret?dateOf(b.bdi.ret):"");b.qual=b.qual||"جيد";b.note=b.note||"";b.qok8=b.qok8||"";b.ckdOk=b.ckdOk||"";b.ckdAt=b.ckdAt||b.ckdOk||(b.qok&&String(b.station)==="11"?b.qok:"");b.qok=b.qok||b.testSent||(b.bdi&&b.bdi.sent)||"";return b};
+db.buses.forEach(norm);
+db.issues.forEach(i=>i.type="نقص");
+let issOnly=false,view="cards",sort={k:null,asc:true};
+function toast(m,overrun=false){const t=$("toast");t.classList.toggle("overrun",overrun);t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2200)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("مساحة التخزين في المتصفح ممتلئة. صدّر نسخة احتياطية واحذف بعض الصور القديمة.");return}$("hsave").textContent="✔ حُفظ "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}
+function syncStations(){db.buses.forEach(b=>{const r=db.movements.filter(m=>m.busId===b.id&&!m.exit&&m.entry).sort((x,y)=>(y.entry||"").localeCompare(x.entry||""))[0];if(r){b.station=String(r.station);if(b.status==="مكتملة"&&Number(r.station)<11)b.status="قيد الإنتاج"}})}
+function save(){syncStations();persist();render();scheduleSync()}
+$("hdate").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function show(p){
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===p));
+ document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$(p).classList.remove("hidden");
+ if(p==="reports")report();if(p==="monthly")monthly();if(p==="share")drawQr();scrollTo(0,0)
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.page));
+
+const nowMin=m=>m.entry&&!m.exit?duration(m.entry,nowLocal()):null;
+const moveInfo=m=>{const a=duration(m.entry,m.exit),el=nowMin(m),over=el!==null&&el>Number(m.target);const late=a!==null&&a>Number(m.target);return{a,late,over,el,state:a===null?(over?"over":"run"):late?"late":"ok"}};
+const seen=new Set(JSON.parse(sessionStorage.getItem("mcvSeen")||"[]"));
+function notifyNew(over){const fresh=over.filter(m=>!seen.has(m.id));if(!fresh.length)return;fresh.forEach(m=>seen.add(m.id));sessionStorage.setItem("mcvSeen",JSON.stringify([...seen]));const msg="تجاوز المحطة: باص "+fresh.map(m=>name(m.busId)).join("، ");toast(msg,true);if(navigator.vibrate)navigator.vibrate([200,100,200]);if("Notification"in window&&Notification.permission==="granted"){try{new Notification("خروج إنتاجية التشطيب",{body:msg,icon:"icon-192.png"})}catch(e){}}}
+function openIssues(id){return db.issues.filter(i=>i.busId===id&&i.status==="مفتوحة")}
+
+function fillBuses(){
+ const o=db.buses.map(b=>`<option value="${esc(b.id)}">${esc(b.code)}${b.model?" — "+esc(b.model):""}</option>`).join("");
+ $("issueBus").innerHTML='<option value="">اختر باص</option>'+o;
+ let old=$("moveBusFilter").value;$("moveBusFilter").innerHTML='<option value="">كل الباصات</option>'+o;
+ if(db.buses.some(b=>b.id===old))$("moveBusFilter").value=old;
+ const models=[...new Set(db.buses.map(b=>b.model).filter(Boolean))];
+ $("modelList").innerHTML=models.map(m=>`<option value="${esc(m)}">`).join("");
+ let om=$("busModelFilter").value;$("busModelFilter").innerHTML='<option value="">كل الموديلات</option>'+models.map(m=>`<option>${esc(m)}</option>`).join("");
+ if(models.includes(om))$("busModelFilter").value=om
+}
+
+let statOpen=null;
+function renderStatDetail(){
+ const box=$("statDetail"),s=statOpen!==null&&window._st?window._st[statOpen]:null;
+ if(!s){box.innerHTML="";return}
+ const L=[...s[2]].sort((a,b)=>String(a).localeCompare(String(b),"ar",{numeric:true}));
+ box.innerHTML=`<div class="panel"><div class="top"><h2>${esc(s[1])} (${L.length})</h2><button type="button" class="secondary" onclick="openStat(${statOpen})">✕ إغلاق</button></div>${nums(L.map(t=>({t,c:["g","r","o"].includes(s[0])?s[0]:""})))}</div>`
+}
+window.openStat=i=>{statOpen=statOpen===i?null:i;renderHome();if(statOpen!==null){const b=$("statDetail");if(b.scrollIntoView)b.scrollIntoView({behavior:"smooth",block:"nearest"})}};
+const PAINT_LIMIT=30;
+function paintAge(m){return m.parts&&!m.installed?duration(m.parts,nowLocal()):null}
+function paintLate(m){const age=paintAge(m);return age!==null&&age>=PAINT_LIMIT}
+function renderPaintAlerts(){const rows=db.movements.filter(paintLate).sort((a,b)=>paintAge(b)-paintAge(a));
+ $("paintAlerts").innerHTML=rows.length?`<div class="panel" role="status"><h2>تنبيه: تأخر تركيب الأجزاء (${rows.length})</h2>${rows.map(m=>`<div class="item">باص <b>${esc(name(m.busId))}</b> · محطة تسجيل النقص ${esc(m.station)} · ${esc(m.partsText||"جزء غير محدد")} · ${paintAge(m)} دقيقة منذ التسجيل</div>`).join("")}<button type="button" class="secondary" onclick="goMoves()">حركة المحطات</button></div>`:"";
+}
+function renderHome(){renderPaintAlerts();
+ const t=today(),B=db.buses,M=db.movements;
+ const todayM=M.filter(m=>dateOf(m.entry)===t),lateAll=M.filter(m=>moveInfo(m).late);
+ const completed=M.filter(m=>m.exit&&dateOf(m.exit)===t&&duration(m.entry,m.exit)!==null);
+ const groups=Array.from({length:11},(_,j)=>{const n=j+1,rows=completed.filter(m=>Number(m.station)===n);return {n,count:rows.length,avg:rows.length?Math.round(rows.reduce((sum,m)=>sum+duration(m.entry,m.exit),0)/rows.length):null,late:rows.filter(m=>moveInfo(m).late).length}});
+ const lateMax=Math.max(...groups.map(x=>x.late));
+ const exits=new Set(completed.filter(m=>Number(m.station)===11).map(m=>m.busId)).size;
+ $("stationKpi").innerHTML=`<p>الخروج النهائي اليوم: ${exits} باص</p><p>أكثر المحطات تأخيرًا بين الحركات المكتملة: ${lateMax?groups.filter(x=>x.late===lateMax).map(x=>x.n).join("، ")+" ("+lateMax+" لكل محطة)":"لا توجد تجاوزات"}</p><p class="muted">المتوسط محسوب للحركات التي انتهت اليوم فقط.</p><ul>${groups.map(x=>`<li>محطة ${x.n}: ${x.count} حركة مكتملة · متوسط ${x.avg===null?"—":x.avg+" دقيقة"} · ${x.late} متأخرة</li>`).join("")}</ul>`;
+ const inSt=M.filter(m=>m.entry&&!m.exit).length;
+ const over=M.filter(m=>moveInfo(m).over);
+ $("alertBox").innerHTML=over.length?`<div class="alertbar">${over.map(m=>{const i=moveInfo(m);return `<div onclick="goMoves()">🚨 باص <b>${esc(name(m.busId))}</b> في محطة ${esc(m.station)} تجاوز الهدف بـ ${i.el-m.target} دقيقة (${i.el} من ${esc(m.target)})</div>`}).join("")}</div>`:"";
+ notifyNew(over);
+ const oq=db.issues.filter(i=>i.status==="مفتوحة"&&i.type==="جودة").length,on=db.issues.filter(i=>i.status==="مفتوحة"&&i.type==="نقص").length;
+ const nm=m=>name(m.busId),uq=a=>[...new Set(a)],oi=t=>db.issues.filter(i=>i.status==="مفتوحة"&&i.type===t);
+ const SS=[["","إجمالي الباصات",B.map(b=>b.code)],
+ ["b","قيد الإنتاج",B.filter(b=>b.status==="قيد الإنتاج").map(b=>b.code)],
+ ["b","في الاختبارات",B.filter(b=>b.status==="في الاختبارات").map(b=>b.code)],
+ ["g","مكتملة",B.filter(b=>b.status==="مكتملة").map(b=>b.code)],
+ ["r","متوقفة",B.filter(b=>b.status==="متوقفة").map(b=>b.code)],
+ ["g","تم التسليم اليوم",B.filter(b=>b.deliv===t).map(b=>b.code)],
+ ["b","داخل المحطات الآن",M.filter(m=>m.entry&&!m.exit).map(m=>nm(m)+" · م"+m.station)],
+ ["o","🚨 تجاوز المحطة الآن",over.map(m=>nm(m)+" · م"+m.station+" · +"+(moveInfo(m).el-m.target)+"د")],
+ ["o","حركات متأخرة",lateAll.map(m=>nm(m)+" · م"+m.station)],
+ ["o","نواقص مفتوحة",uq(oi("نقص").map(i=>name(i.busId)))],
+ ["b","🛣️ جاهزة للاختبار",B.filter(b=>b.status!=="في الاختبارات"&&b.status!=="متوقفة"&&!lockReason(b,"tests")).map(b=>b.code)]];
+ window._st=SS;
+ $("stats").innerHTML=SS.map((s,i)=>`<div class="stat ${s[0]} click${statOpen===i?" active":""}" onclick="openStat(${i})"><b>${s[2].length}</b><span>${s[1]} ▾</span></div>`).join("");
+ renderStatDetail();
+ const bars=(arr,color)=>{const mx=Math.max(1,...arr.map(a=>a[1]));return arr.length?arr.map(a=>`<div class="row"><span>${esc(a[0])}</span><div class="track"><i style="width:${a[1]/mx*100}%;background:${color}"></i></div><b>${a[1]}</b></div>`).join(""):'<p class="muted">لا توجد بيانات.</p>'};
+ const mc={};B.forEach(b=>{const k=b.model||"بدون موديل";mc[k]=(mc[k]||0)+1});
+ $("modelBars").innerHTML=bars(Object.entries(mc).sort((a,b)=>b[1]-a[1]),"#2F80ED");
+ const sc={};lateAll.forEach(m=>{const k="محطة "+m.station;sc[k]=(sc[k]||0)+1});
+ $("stationBars").innerHTML=bars(Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,6),"#F2994A");
+ const rec=[...M].sort((a,b)=>(b.entry||"").localeCompare(a.entry||"")).slice(0,6);
+ $("recent").innerHTML=rec.map(moveCard).join("")||'<p class="muted">لا توجد حركات بعد.</p>';
+}
+
+const TK=[["road","🚗","اختبار الطريق"],["water","🚿","اختبار المياه"]];
+const tests=b=>{b.tests=b.tests||{};TK.forEach(k=>{b.tests[k[0]]=b.tests[k[0]]||{r:"",note:"",at:""}});return b.tests};
+function testInfo(b){if(!b.testSent)return "";const T=tests(b);return `<div class="item"><b>🛣️ الاختبارات:</b> ${TK.map(k=>{const x=T[k[0]];return `${k[1]} ${k[2].replace("اختبار ","")}: <span class="badge ${x.r==="ناجح"?"okb":x.r?"open":"soft"}">${esc(x.r||"قيد الاختبار")}</span>${x.note?" ("+esc(x.note)+")":""}`}).join(" · ")} · أُرسل ${esc(fmt(b.testSent))}${b.testDone?" · انتهى "+esc(fmt(b.testDone)):""}</div>`}
+function testBtns(b){const id=esc(b.id);if(b.status==="في الاختبارات"){const T=tests(b);return `<div class="testbox">${TK.map(k=>{const x=T[k[0]];return `<div class="trow"><div class="tname">${k[1]} ${k[2]}</div>${x.r?`<span class="badge ${x.r==="ناجح"?"okb":"open"}">${esc(x.r)}</span>${x.note?`<span class="muted"> ${esc(x.note)}</span>`:""}<button class="secondary" onclick="testSet('${id}','${k[0]}','')">↩ تراجع</button>`:`<button class="green" onclick="testSet('${id}','${k[0]}','ok')">✔ نجح</button><button class="orange" onclick="testSet('${id}','${k[0]}','fail')">⚠ ملاحظات</button>`}</div>`}).join("")}</div>`}{const lr=lockReason(b,"tests");if(lr)return `<div class="muted">🔒 ${esc(lr)}</div>`}return b.status==="متوقفة"?"":`<div class="muted">🛣️ يُرسل للاختبارات من صفحة «CKD وتشطيب» فقط</div>`}
+window.sendTest=id=>{const b=db.buses.find(x=>x.id===id);if(!b)return;if(!inCkd(b))return alert("لا يُرسل الباص للاختبارات إلا من صفحة «CKD وتشطيب» بعد خروجه من المحطة 11.");const lr=lockReason(b,"tests");if(lr)return alert("لا يمكن الإرسال: "+lr);if(!confirm("إرسال الباص "+b.code+" لاختبار الطريق واختبار المياه؟"))return;const T=tests(b),allOk=TK.every(a=>T[a[0]].r==="ناجح");TK.forEach(a=>{if(allOk||T[a[0]].r!=="ناجح")T[a[0]]={r:"",note:"",at:""}});resetLoc(b);b.testSent=nowLocal();b.testResult="";b.testNote="";b.testDone="";b.status="في الاختبارات";save();toast("🛣️ تم إرسال الباص للاختبارات")};
+window.testSet=(id,k,res)=>{const b=db.buses.find(x=>x.id===id);if(!b)return;if(b.status!=="في الاختبارات")return alert("الباص ليس في قسم الاختبارات.");const T=tests(b),x=T[k];
+ if(res==="ok"){x.r="ناجح";x.note="";x.at=nowLocal()}
+ else if(res==="fail"){const n=prompt("ملاحظات "+TK.find(a=>a[0]===k)[2]+" (ما الذي يحتاج إصلاحاً؟):");if(n===null)return;x.r="عليه ملاحظات";x.note=n.trim();x.at=nowLocal()}
+ else{x.r="";x.note="";x.at=""}
+ if(TK.every(a=>T[a[0]].r)){const ok=TK.every(a=>T[a[0]].r==="ناجح");b.testDone=nowLocal();b.testResult=ok?"ناجح":"عليه ملاحظات";b.testNote=TK.filter(a=>T[a[0]].r!=="ناجح").map(a=>a[2].replace("اختبار ","")+": "+(T[a[0]].note||"ملاحظات")).join("؛ ");b.status=ok?"مكتملة":"قيد الإنتاج";if(ok&&b.qok&&!(b.bdi&&b.bdi.sent&&!b.bdi.ret)){resetLoc(b);b.bdi={sent:nowLocal(),ret:"",note:"إرسال تلقائي بعد نجاح الطريق والمياه"}};toast(ok?"✔ نجح الاختباران — أُرسل الباص تلقائيًا إلى الاستلام النهائي":"⚠ رجع الباص لقيد الإنتاج بملاحظات")}
+ else{b.testDone="";b.testResult="";b.testNote="";toast("تم حفظ النتيجة")}
+ save()};
+function okChips(b){const t=b.testDone&&b.testResult==="ناجح",d=b.bdi&&(b.bdi.fq||b.bdi.ret);const L=[[b.qok8,"OK جودة 8"],[b.qok,"OK تشطيب"],[b.ckdOk,"OK CKD"],[t,"OK اختبارات"],[d,"OK جودة الاستلام النهائي"],[b.bdi&&b.bdi.ret,"قسم BDI"]];return `<div class="chips">${L.map(x=>`<div class="chip ${x[0]?"sy":"sr"}">${x[0]?"✔ ":"○ "}${x[1]}</div>`).join("")}</div>`}
+function tcard(b){const [c,ic]=SC[b.status]||["#66798b",""];return `<article class="card" style="--c:${c}"><div class="top"><div><div class="numrow"><div class="bignum">${esc(b.code)}</div>${locTag(b)}</div><div class="sub">${esc(b.model||"")}${b.station?(String(b.station).trim()==="11"?" · OK اختبارات":" · محطة "+esc(b.station)):""}</div></div><span class="badge" style="--c:${c}">${ic} ${esc(b.status)}</span></div>${(()=>{const t=b.testDone&&b.testResult==="ناجح";return `<div class="chips"><div class="chip ${t?"sy":"sr"}">${t?"✔ ":"○ "}OK اختبارات</div></div>`})()}${locUI(b,"locTest")}${testInfo(b)}${testBtns(b)}${(b.testDone&&b.testResult==="ناجح"&&!(b.bdi&&b.bdi.sent))?`<div class="testrow"><button class="navy" onclick="bdiSend('${esc(b.id)}')">📤 إرسال إلى الاستلامات</button></div>`:""}</article>`}
+function renderTests(){
+ const B=db.buses,t=today(),inT=B.filter(b=>b.status==="في الاختبارات"),done=B.filter(b=>b.testDone).sort((a,b)=>b.testDone.localeCompare(a.testDone));
+ const rdy=B.filter(b=>inCkd(b)&&b.status!=="في الاختبارات"&&b.status!=="متوقفة"&&!lockReason(b,"tests"));
+ $("testStats").innerHTML=[["جاهزة للاختبار",rdy.length,"#0B2545"],["في الاختبارات",inT.length,"#7B61FF"],["نجح اليوم",done.filter(b=>b.testResult==="ناجح"&&dateOf(b.testDone)===t).length,"#2E9E5B"],["ملاحظات اليوم",done.filter(b=>b.testResult!=="ناجح"&&dateOf(b.testDone)===t).length,"#F2994A"],["أُرسل اليوم",B.filter(b=>dateOf(b.testSent)===t).length,"#2F80ED"]].map(x=>`<div class="issStat" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ $("testNow").innerHTML=inT.map(tcard).join("")||'<p class="muted">لا توجد باصات في الاختبارات.</p>';
+ const q=($("testSearch").value||"").trim().toLowerCase(),rd=B.filter(b=>b.status!=="في الاختبارات"&&b.status!=="متوقفة"&&(!q||(b.code+" "+(b.model||"")+" "+locAll(b)).toLowerCase().includes(q)));
+ $("testReady").innerHTML=rd.slice(0,30).map(tcard).join("")+(rd.length>30?'<p class="muted">اعرض باقي الباصات بالبحث…</p>':"")||'<p class="muted">لا توجد باصات مطابقة.</p>';
+ $("testDone").innerHTML=done.filter(b=>b.status!=="في الاختبارات").slice(0,20).map(b=>tcard(b).replace(/<div class="testrow">.*?<\/div>/s,"")).join("")||'<p class="muted">لا توجد نتائج بعد.</p>'
+}
+$("testSearch").oninput=renderTests;
+
+function lockReason(b,dest){const run=db.movements.find(m=>m.busId===b.id&&m.entry&&!m.exit),inT=b.status==="في الاختبارات",inB=!!(b.bdi&&b.bdi.sent&&!b.bdi.ret);
+ if(dest!=="tests"&&inT)return "الباص في الاختبارات ولم تكتمل نتيجته";
+ if(dest!=="bdi"&&inB)return "الباص في الاستلام النهائي ولم يُستلم بعد";
+ if(dest!=="prod"&&run)return "الباص داخل محطة "+run.station+" ولم يخرج منها";
+ if(dest==="tests"&&!b.ckdAt)return "لم ينتقل إلى CKD وتشطيب بعد (يخرج من المحطة 11 أولًا)";if((dest==="tests"||dest==="bdi")&&!b.qok)return "لم يحصل على OK جودة تشطيب بعد";
+ if(dest==="bdi"&&!(b.testDone&&b.testResult==="ناجح"))return "لم تنجح الاختبارات بعد (يجب إنهاء اختبار الطريق والمياه بنجاح)";
+ return ""}
+function bdiBtns(b,mode){const id=esc(b.id),x=b.bdi,inS=x&&x.sent&&!x.ret;if(mode==="s")return inS&&x.fq?`<div class="testrow"><button class="yel" onclick="bdiBack('${id}')">📤 إرسال قسم BDI</button></div>`:"";if(inS)return x.fq?`<div class="muted">✔ تم اعتماد OK الاستلام النهائي — الإرسال من صفحة «قسم BDI»</div>`:`<div class="testrow"><button class="yel" onclick="bdiOk('${id}')">✔ OK جودة الاستلام النهائي</button></div>`;{const lr=lockReason(b,"bdi");if(lr)return `<div class="muted">🔒 ${esc(lr)}</div>`}return b.status==="متوقفة"?"":`<div class="testrow"><button class="navy" onclick="bdiSend('${id}')">📤 الاستلام النهائي</button></div>`}
+function bdiInfo(b){const x=b.bdi;if(!x||!x.sent)return "";return `<div class="item"><b>📤 الاستلام النهائي:</b> <span class="badge ${x.ret?"oky":"soft"}">${x.ret?"OK جودة الاستلام النهائي":"في الاستلام النهائي"}</span> · أُرسل ${esc(fmt(x.sent))}${x.ret?" · OK جودة الاستلام النهائي "+esc(fmt(x.ret)):""}${x.note?" ("+esc(x.note)+")":""}</div>`}
+const curLoc=b=>b.loc!==undefined?b.loc:(b.locBdi||b.locFin||b.locTest||b.locCkd||"");
+const resetLoc=b=>{b.loc="";b.locCkd=b.locTest=b.locFin=b.locBdi=""};
+const locTag=b=>{const l=curLoc(b);return l?`<span class="locTag">📍 ${esc(l)}</span>`:""};
+const locAll=b=>[b.loc,b.locCkd,b.locTest,b.locFin,b.locBdi].filter(Boolean).join(" ");
+function locUI(b,k){return `<input class="partsin" style="width:100%;margin-top:8px" value="${esc(curLoc(b))}" placeholder="📍 اكتب المكان" aria-label="مكان الباص" onchange="setLoc('${esc(b.id)}','${k}',this.value)">`}
+window.setLoc=(id,k,v)=>{const b=db.buses.find(x=>x.id===id)||(db.ckd||[]).find(x=>x.id===id);if(!b)return;b.loc=String(v||"").trim();save();toast("📍 تم حفظ المكان")};
+function bcard(b,mode){mode=mode==="s"?"s":"r";const [c,ic]=SC[b.status]||["#66798b",""],x=b.bdi||{},ch=mode==="s"?[[x.ret,"قسم BDI"]]:[[x.fq||x.ret,"OK جودة الاستلام النهائي"]];return `<article class="card" style="--c:${c}"><div class="top"><div><div class="numrow"><div class="bignum">${esc(b.code)}</div>${locTag(b)}</div><div class="sub">${esc(b.model||"")}</div></div><span class="badge" style="--c:${c}">📍 ${esc(curSection(b))}</span></div><div class="chips">${ch.map(y=>`<div class="chip ${y[0]?"sy":"sr"}">${y[0]?"✔ ":"○ "}${y[1]}</div>`).join("")}</div>${bdiInfo(b)}${locUI(b,mode==="s"?"locBdi":"locFin")}${bdiBtns(b,mode)}</article>`}
+const bcardR=b=>bcard(b,"r"),bcardS=b=>bcard(b,"s");
+const WORK_START=8*60,WORK_END=16*60;
+function workOK(){return true}
+const need8=m=>{const n=Number(m.station);if(n!==8&&n!==11)return false;const b=db.buses.find(x=>x.id===m.busId);if(b&&(n===8?b.qok8:b.qok))return false;alert(n===8?"لا يمكن الانتقال أو الخروج من المحطة 8 قبل اعتماد «OK جودة 8» للباص "+(b?b.code:"")+".":"لا يمكن الخروج النهائي من المحطة 11 قبل اعتماد «OK جودة تشطيب» للباص "+(b?b.code:"")+".");return true};
+window.ok11Set=mid=>{const m=db.movements.find(x=>x.id===mid);if(m)qokSet(m.busId)};
+const bq11=m=>(db.buses.find(x=>x.id===m.busId)||{}).qok;
+const bq8=m=>(db.buses.find(x=>x.id===m.busId)||{}).qok8;
+window.ok8Set=mid=>{const m=db.movements.find(x=>x.id===mid);if(!m)return;const b=db.buses.find(x=>x.id===m.busId);if(!b)return;if(!b.qok8&&Number(m.station)!==8)return alert("OK جودة 8 لا يُعطى إلا والباص في المحطة 8.");if(b.qok8){if(!confirm("إلغاء OK جودة 8 للباص "+b.code+"؟"))return;b.qok8=""}else{if(!confirm("تأكيد OK جودة 8 للباص "+b.code+"؟"))return;b.qok8=nowLocal();toast("✔ تم اعتماد جودة المحطة 8")}save()};
+window.qokSet=id=>{const b=db.buses.find(x=>x.id===id);if(!b)return;if(!b.qok&&!(String(b.station)==="11"||db.movements.some(m=>m.busId===b.id&&m.entry&&!m.exit&&Number(m.station)===11)))return alert("OK جودة تشطيب لا يُعطى إلا والباص في المحطة 11.");if(b.qok){if(!confirm("إلغاء OK الجودة للباص "+b.code+"؟"))return;b.qok=""}else{if(!confirm("تأكيد OK جودة تشطيب للباص "+b.code+"؟"))return;b.qok=nowLocal();toast("✔ تم اعتماد الجودة")}save()};
+window.bdiSend=id=>{const b=db.buses.find(x=>x.id===id);if(!b)return;if(!(b.testDone&&b.testResult==="ناجح"))return alert("لا يمكن الإرسال: الباص لم ينهِ الاختبارات بنجاح.");const lr=lockReason(b,"bdi");if(lr)return alert("لا يمكن الإرسال: "+lr);if(!confirm("إرسال الباص "+b.code+" إلى الاستلام النهائي؟"))return;const n=prompt("ملاحظة للإرسال (اختياري):");if(n===null)return;resetLoc(b);b.bdi={sent:nowLocal(),ret:"",note:n.trim()};save();toast("📤 تم إرسال الباص إلى الاستلام النهائي")};
+window.ckdOkSet=id=>{const b=db.buses.find(x=>x.id===id);if(!b)return;if(!b.ckdOk&&!(String(b.station)==="11"||db.movements.some(m=>m.busId===b.id&&m.entry&&!m.exit&&Number(m.station)===11)))return alert("OK CKD لا يُعطى إلا والباص في المحطة 11.");if(b.ckdOk){if(!confirm("إلغاء OK CKD للباص "+b.code+"؟"))return;b.ckdOk=""}else{if(!confirm("تأكيد OK CKD للباص "+b.code+"؟"))return;b.ckdOk=nowLocal();b.ckdAt=b.ckdOk;toast("✔ تم اعتماد OK CKD — الباص في قائمة CKD وتشطيب")}save()};
+window.bdiOk=id=>{const b=db.buses.find(x=>x.id===id);if(!b||!b.bdi||!b.bdi.sent)return;b.bdi.fq=nowLocal();save();toast("✔ تم اعتماد OK جودة الاستلام النهائي")};
+window.bdiBack=id=>{const b=db.buses.find(x=>x.id===id);if(!b||!b.bdi)return;if(!b.bdi.fq){toast("⛔ لا يمكن الإرسال إلى قسم BDI قبل OK جودة الاستلام النهائي");return}resetLoc(b);b.bdi.ret=nowLocal();b.deliv=dateOf(b.bdi.ret);save();toast("📤 تم إرسال الباص إلى قسم BDI")};
+window.bdiUndo=id=>{const b=db.buses.find(x=>x.id===id);if(!b||!confirm("إلغاء إرسال الباص "+b.code+" إلى الاستلام النهائي؟"))return;if(b.bdi&&b.bdi.ret&&b.deliv===dateOf(b.bdi.ret))b.deliv="";b.bdi={sent:"",ret:"",fq:"",note:""};save()};
+(function(){const names=["bdiSend","bdiOk","bdiBack"];names.forEach(n=>{const f=window[n];if(!f)return;window[n]=function(id){const b=db.buses.find(x=>x.id===id),before=JSON.stringify(b&&b.bdi),bt=document.activeElement&&document.activeElement.tagName==="BUTTON"?document.activeElement:null;if(n!=="bdiSend"&&b){const m=n==="bdiOk"?"اعتماد OK جودة الاستلام النهائي للباص ":"إرسال الباص إلى قسم BDI: ";if(!confirm(m+b.code+"؟ لن يمكن الضغط على الزر مرة أخرى.")){toast("تم إلغاء العملية");return}}let r;try{r=f.apply(this,arguments)}catch(e){toast("⚠ خطأ: "+(e&&e.message||e));throw e}if(bt&&b&&JSON.stringify(b.bdi)!==before){bt.disabled=true;bt.style.opacity=".55";bt.style.cursor="not-allowed";bt.textContent="✔ تم"}return r}})})();
+(function(){const wrap=(n,conf,chg)=>{const f=window[n];if(!f)return;window[n]=function(id,k,res){const b=db.buses.find(x=>x.id===id),bt=document.activeElement&&document.activeElement.tagName==="BUTTON"?document.activeElement:null;if(b&&conf){const m=conf(b,k,res);if(m&&!confirm(m))return}const before=b&&chg(b,k);const r=f.apply(this,arguments);if(bt&&b&&chg(b,k)!==before){bt.disabled=true;bt.style.opacity=".55";bt.style.cursor="not-allowed";bt.textContent="✔ تم"}return r}};
+wrap("sendTest",null,b=>b.testSent+"|"+b.status);
+wrap("testSet",(b,k,res)=>res==="ok"?"تأكيد نجاح "+(k==="road"?"اختبار الطريق":k==="water"?"اختبار المياه":"الاختبار")+" للباص "+b.code+"؟ لن يمكن الضغط على الزر مرة أخرى.":"",(b,k)=>JSON.stringify(b.tests)+b.status+b.testResult)})();
+$("bdi2Search").oninput=()=>renderBdi2();
+function renderBdi2(){const B=db.buses,t=today(),q2=($("bdi2Search").value||"").trim().toLowerCase(),f2=b=>!q2||(b.code+" "+(b.model||"")+" "+locAll(b)).toLowerCase().includes(q2),rdy=B.filter(b=>b.bdi&&b.bdi.sent&&b.bdi.fq&&!b.bdi.ret&&f2(b)),sent=B.filter(b=>b.bdi&&b.bdi.ret&&f2(b)).sort((a,b)=>b.bdi.ret.localeCompare(a.bdi.ret));$("bdi2Stats").innerHTML=[["جاهزة للإرسال",rdy.length,"#7B61FF"],["أُرسل اليوم",sent.filter(b=>dateOf(b.bdi.ret)===t).length,"#2E9E5B"],["إجمالي قسم BDI",sent.length,"#0B2545"]].map(x=>`<div class="issStat" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");$("bdi2Ready").innerHTML=rdy.map(bcardS).join("")||'<p class="muted">لا توجد باصات جاهزة للإرسال.</p>';$("bdi2List").innerHTML=sent.map(b=>bcardS(b)).join("")||'<p class="muted">لا توجد باصات في قسم BDI.</p>'}
+function inCkd(b){return !!b.ckdAt&&(!b.testSent||b.ckdAt>b.testSent)&&b.status!=="في الاختبارات"&&!(b.bdi&&b.bdi.sent)}
+function syncCkdLog(){db.ckdLog=db.ckdLog||[];let ch=0;const add=(b,at)=>{const e=db.ckdLog.find(x=>x.id===b.id);if(e){if((b.model||"")&&e.model!==b.model){e.model=b.model;ch=1}return}db.ckdLog.push({id:b.id,code:b.code,model:b.model||"",at:at||nowLocal()});ch=1};db.buses.forEach(b=>{const m=db.movements.find(x=>x.busId===b.id&&Number(x.station)===11&&x.exit);const at=b.ckdAt||(m&&m.exit);if(at)add(b,at)});if(ch)persist()}
+function ckdLogHtml(q){const M={};db.ckdLog.filter(e=>!q||(e.code+" "+(e.model||"")).toLowerCase().includes(q)).forEach(e=>{const k=(e.model||"").trim()||"غير محدد";(M[k]=M[k]||[]).push(e)});const ks=Object.keys(M).sort((a,b)=>M[b].length-M[a].length);return ks.map(k=>`<details class="item"><summary><b>${esc(k)}</b> <span class="badge soft">العداد: ${M[k].length}</span></summary><div class="chips" style="flex-wrap:wrap">${M[k].sort((a,b)=>String(a.code).localeCompare(String(b.code),undefined,{numeric:true})).map(e=>`<span class="chip sy" title="${esc(fmt(e.at))}">${esc(e.code)}</span>`).join("")}</div></details>`).join("")||'<p class="muted">لا توجد باصات مسجّلة.</p>'}
+function renderCkd(){db.ckd=db.ckd||[];syncCkdLog();$("ckdBuses").innerHTML=db.buses.filter(b=>b.qok&&!db.ckd.some(c=>c.code===b.code)).map(b=>`<option value="${esc(b.code)}">${esc(b.model||"")}</option>`).join("");const q=($("ckdSearch").value||"").trim().toLowerCase(),L=db.ckd.filter(c=>!q||(c.code+" "+c.model+" "+locAll(c)).toLowerCase().includes(q));const A=db.buses.filter(inCkd).filter(b=>!q||(b.code+" "+(b.model||"")+" "+locAll(b)).toLowerCase().includes(q));const AH=A.map(b=>`<article class="card"><div class="top"><div><div class="numrow"><div class="bignum">${esc(b.code)}</div>${locTag(b)}</div><div class="sub">${esc(b.model||"—")}</div></div></div>${locUI(b,"locCkd")}<div class="testrow"><button class="navy" onclick="sendTest('${esc(b.id)}')">🛣️ إرسال للاختبارات</button></div></article>`).join("");$("ckdCount").textContent="("+(db.ckd.length+A.length)+")";{const R=db.ckdReset||"",X=db.movements.filter(m=>Number(m.station)===11&&m.exit&&(!R||m.exit>R)),M={};X.forEach(m=>{const bb=db.buses.find(x=>x.id===m.busId)||{},k=(bb.model||"").trim()||"غير محدد";M[k]=(M[k]||0)+1});$("ckdStats").innerHTML=[["في CKD وتشطيب الآن",db.ckd.length+A.length,"#7B61FF"],["إجمالي الخروج من محطة 11",X.length,"#2E9E5B"],["عدد الموديلات",Object.keys(M).length,"#2F80ED"]].map(x=>`<div class="issStat" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");$("ckdModels").innerHTML=Object.entries(M).sort((p,q)=>q[1]-p[1]).map(([m,n])=>`<div class="issStat" style="--c:#0B2545"><b>${n}</b><span>${esc(m)}</span></div>`).join("")||'<span class="muted">لا يوجد خروج مسجّل.</span>'}$("ckdLog").innerHTML=ckdLogHtml(($("ckdLogSearch").value||"").trim().toLowerCase());$("ckdLogCount").textContent="("+db.ckdLog.length+")";$("ckdList").innerHTML=AH+L.map(c=>`<article class="card"><div class="top"><div><div class="numrow"><div class="bignum">${esc(c.code)}</div>${locTag(c)}</div><div class="sub">${esc(c.model||"—")}</div></div><button type="button" class="redb" onclick="ckdDel('${esc(c.id)}')">🗑 حذف</button></div>${locUI(c,"locCkd")}</article>`).join("")||'<p class="muted">لا توجد باصات.</p>'}
+$("ckdCode").oninput=()=>{const b=db.buses.find(x=>x.code===$("ckdCode").value.trim());if(b&&!$("ckdModel").value)$("ckdModel").value=b.model||""};
+$("ckdLogXls").onclick=()=>{syncCkdLog();const L=(db.ckdLog||[]).slice(),cnt={};L.forEach(e=>{const k=(e.model||"").trim()||"غير محدد";cnt[k]=(cnt[k]||0)+1});const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';if(!L.length)return alert("لا توجد باصات في السجل.");L.sort((a,b)=>((a.model||"غير محدد").localeCompare(b.model||"غير محدد"))||String(a.code).localeCompare(String(b.code),undefined,{numeric:true}));const rows=[["الموديل","رقم الباص","تاريخ الخروج","عدّاد الموديل"].map(q).join(","),...L.map(e=>{const k=(e.model||"").trim()||"غير محدد";return [k,e.code,e.at?fmt(e.at):"",cnt[k]].map(q).join(",")}),"",["الإجمالي","","",L.length].map(q).join(",")];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=`MCV-exit-log-${today()}.csv`;a.click();toast("⬇ تم تصدير السجل")};
+$("ckdSearch").oninput=renderCkd;$("ckdLogSearch").oninput=renderCkd;
+$("ckdReset").onclick=()=>{if(!confirm("حذف إجمالي الخروج من المحطة 11 والبدء من الصفر؟ (حركات المحطات نفسها لن تُحذف)"))return;db.ckdReset=nowLocal();save();toast("🗑 تم حذف الإجمالي")};
+$("ckdAdd").onclick=()=>{db.ckd=db.ckd||[];const c=$("ckdCode").value.trim(),m=$("ckdModel").value.trim();if(!c)return alert("اكتب رقم الباص");if(db.ckd.some(x=>x.code===c))return alert("الباص موجود بالفعل");db.ckd.push({id:uid(),code:c,model:m});$("ckdCode").value="";$("ckdModel").value="";save();toast("✔ تمت إضافة الباص")};
+window.ckdDel=id=>{const c=(db.ckd||[]).find(x=>x.id===id);if(!c||!confirm("حذف الباص "+c.code+" من القائمة؟"))return;db.ckd=db.ckd.filter(x=>x.id!==id);save()};
+function renderBdi(){
+ const B=db.buses,t=today(),inB=B.filter(b=>b.bdi&&b.bdi.sent&&!b.bdi.ret),inR=inB.filter(b=>!b.bdi.fq),okd=B.filter(b=>b.bdi&&(b.bdi.fq||b.bdi.ret)).sort((a,b)=>(b.bdi.fq||b.bdi.ret).localeCompare(a.bdi.fq||a.bdi.ret));
+ $("bdiStats").innerHTML=[["في الاستلام النهائي الآن",inR.length,"#7B61FF"],["أُرسل اليوم",B.filter(b=>b.bdi&&dateOf(b.bdi.sent)===t).length,"#2F80ED"],["OK جودة الاستلام النهائي اليوم",okd.filter(b=>dateOf(b.bdi.fq||b.bdi.ret)===t).length,"#2E9E5B"]].map(x=>`<div class="issStat" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ $("bdiNow").innerHTML=inR.map(bcardR).join("")||'<p class="muted">لا توجد باصات بانتظار OK الاستلام النهائي.</p>';
+ const q=($("bdiSearch").value||"").trim().toLowerCase(),rd=B.filter(b=>!inB.includes(b)&&b.testDone&&b.testResult==="ناجح"&&b.status!=="متوقفة"&&!(b.bdi&&b.bdi.ret)&&(!q||(b.code+" "+(b.model||"")+" "+locAll(b)).toLowerCase().includes(q)));
+ $("bdiReady").innerHTML=rd.slice(0,30).map(bcardR).join("")+(rd.length>30?'<p class="muted">اعرض باقي الباصات بالبحث…</p>':"")||'<p class="muted">لا توجد باصات أنهت الاختبارات بنجاح.</p>';
+ $("bdiDone").innerHTML=okd.slice(0,20).map(b=>bcardR(b).replace(/<div class="testrow">.*?<\/div>/s,"")).join("")||'<p class="muted">لا توجد عمليات سابقة.</p>'}
+$("bdiSearch").oninput=renderBdi;
+
+const FLD={description:"الوصف",date:"التاريخ",station:"المحطة",code:"الكود",status:"الحالة",busId:"الباص"};
+function hist(i,a,d){(i.history=i.history||[]).push({t:nowLocal(),a,d:d||""})}
+function histHtml(i){const h=(i.history||[]).slice().reverse();return `<details class="item"><summary class="muted">🕘 السجل التاريخي (${h.length})</summary>${h.length?h.map(x=>`<div class="muted" style="border-right:2px solid #cbd6e0;padding-right:8px;margin:5px 0"><b>${esc(x.a)}</b> · ${esc(fmt(x.t))}${x.d?`<div>${esc(x.d)}</div>`:""}</div>`).join(""):'<div class="muted">لا توجد تعديلات مسجلة قبل تفعيل السجل.</div>'}</details>`}
+function issInfo(b){const all=db.issues.filter(i=>i.busId===b.id),op=all.filter(i=>i.status==="مفتوحة"),cl=all.length-op.length;
+ if(!all.length)return `<div class="item"><span class="badge okb">✔ لا توجد نواقص</span></div>`;
+ return `<details class="item" ${op.length?"open":""}><summary><b>⚠ النواقص:</b> <span class="badge ${op.length?"open":"okb"}">${op.length} مفتوحة</span> <span class="badge soft">${cl} مغلقة</span></summary>${all.sort((x,y)=>(x.status==="مفتوحة"?0:1)-(y.status==="مفتوحة"?0:1)||(y.date||"").localeCompare(x.date||"")).map(i=>`<div class="item" style="border-right:3px solid ${i.status==="مفتوحة"?"#D64545":"#2E9E5B"};padding-right:8px;margin-top:6px"><b>${i.status==="مفتوحة"?"🔴":"🟢"} ${esc(i.description||"—")}</b><div class="muted">${esc(i.date||"")}${i.station?" · محطة "+esc(i.station):""}${i.code?" · كود "+esc(i.code):""}${(i.photos||[]).length?" · 📷 "+i.photos.length:""} · ${esc(i.status)}</div>${histHtml(i)}<div class="actions" style="margin-top:6px"><button type="button" class="sm" onclick="regEditIssue('${esc(i.id)}')">✏ تعديل</button>${i.status==="مفتوحة"?`<button type="button" class="green sm" onclick="regCloseIssue('${esc(i.id)}')">✔ إغلاق</button>`:`<button type="button" class="secondary sm" onclick="regReopenIssue('${esc(i.id)}')">↩ إعادة فتح</button>`}</div></div>`).join("")}</details>`}
+function issCell(b){const op=db.issues.filter(i=>i.busId===b.id&&i.status==="مفتوحة");return op.length?`<span class="badge open">${op.length}</span> ${op.map(i=>esc(i.description||"")).join("؛ ")}`:"—"}
+window.goIssues=()=>show("issues");
+window.regEditIssue=id=>{show("issues");editIssue(id)};
+window.regCloseIssue=id=>{const i=db.issues.find(x=>x.id===id);if(!i||!confirm("إغلاق النقص: "+(i.description||"")+"؟"))return;i.status="مغلقة";hist(i,"✔ إغلاق النقص","من السجل");save();toast("تم إغلاق النقص")};
+window.regReopenIssue=id=>{const i=db.issues.find(x=>x.id===id);if(!i)return;i.status="مفتوحة";hist(i,"↩ إعادة فتح النقص","من السجل");save();toast("تمت إعادة فتح النقص")};
+function curSection(b){const x=b.bdi||{};if(x.ret)return"قسم BDI (تم الإرسال)";if(x.sent&&x.fq)return"قسم BDI (جاهز للإرسال)";if(x.sent)return"الاستلام النهائي";if(b.status==="في الاختبارات")return"قسم الاختبارات";if(b.testDone&&b.testResult==="ناجح")return"أنهى الاختبارات";if(inCkd(b))return"CKD وتشطيب";if(b.station)return"محطة "+b.station;return"—"}
+function busCard(b){
+ const [c,ic]=SC[b.status]||["#66798b",""],oi=openIssues(b.id).length;
+ return `<article class="card" style="--c:${c}"><div class="top"><div><div class="numrow"><div class="bignum">${esc(b.code)}</div>${locTag(b)}</div><div class="sub">${esc(b.model||"بدون موديل")}</div></div><span class="badge">${ic} ${esc(b.status)}</span></div>
+ ${issInfo(b).replace(/^<details class="item" (open)?>/,'<details class="item" open>')}${(()=>{const pm=db.movements.find(m=>m.busId===b.id&&m.parts&&!m.installed&&!m.exit);return pm?`<div class="item"><span class="badge open">🎨 ${esc(pm.partsText||"")}</span> <span class="muted">· محطة ${esc(pm.station)}</span></div>`:""})()}
+ <div class="chips">${PARTS.map(x=>`<div class="chip s${b[x[0]]}">${x[1]}: ${SL[b[x[0]]]}</div>`).join("")}<div class="chip ${b.deliv?"s2":"s0"}">${b.deliv?"✔ تم التسليم "+esc(b.deliv):"○ لم يتم التسليم"}</div></div>
+ <div class="item"><b>📍 المكان:</b> ${curLoc(b)?`<span class="locTag">${esc(curLoc(b))}</span>`:'<span class="muted">غير محدد</span>'} &nbsp; <b>القسم الحالي:</b> <span class="badge soft">${esc(curSection(b))}</span></div>
+ ${b.station?`<div class="item"><b>المحطة:</b> <span class="badge soft">محطة ${esc(b.station)}</span> ${esc(phaseName(b.station))}</div>`:""}<div class="item"><b>الإنتاج:</b> ${esc(b.date||"—")}</div>
+ ${b.note?`<div class="item"><b>ملاحظات:</b> ${esc(b.note)}</div>`:""}${testInfo(b)}
+ <div class="cardactions"><span class="muted">🔒 بيانات الباص للمعرفة فقط — تتحدث من حركة المحطات (النواقص قابلة للتعديل)</span></div></article>`
+}
+function busRows(){
+ let q=$("busSearch").value.toLowerCase().trim(),fs=$("busStatusFilter").value,fm=$("busModelFilter").value,fq=$("busQualFilter").value;
+ let r=db.buses.filter(b=>[b.code,b.model,b.status,b.note,locAll(b),curSection(b)].join(" ").toLowerCase().includes(q)&&(!fs||b.status===fs)&&(!fm||b.model===fm)&&(!fq||b.qual===fq)&&(!issOnly||openIssues(b.id).length));
+ if(sort.k){const k=sort.k,g=b=>(k==="iss"?openIssues(b.id).length:k==="loc"?curLoc(b):k==="sec"?curSection(b):(b[k]??""));r.sort((a,b)=>(g(a)>g(b)?1:g(a)<g(b)?-1:0)*(sort.asc?1:-1))}
+ return r
+}
+const COLS=[
+["code","الرقم",b=>`<td class="n sticky">${esc(b.code)}</td>`,b=>b.code],
+["model","الموديل",b=>`<td>${esc(b.model||"—")}</td>`,b=>b.model],
+["loc","المكان",b=>`<td>${curLoc(b)?`<span class="locTag" style="font-size:13px;padding:2px 10px">${esc(curLoc(b))}</span>`:"—"}</td>`,b=>curLoc(b)],
+["sec","القسم الحالي",b=>`<td><span class="badge soft">${esc(curSection(b))}</span></td>`,b=>curSection(b)],
+["station","المحطة",b=>`<td>${b.station?"محطة "+esc(b.station):"—"}</td>`,b=>b.station?"محطة "+b.station:""],
+["status","الحالة",b=>{const c=(SC[b.status]||["#66798b"])[0];return `<td><span class="stPill" style="--c:${c}">${esc(b.status)}</span></td>`},b=>b.status],
+["iss","النواقص",b=>`<td style="min-width:190px">${issCell(b)}</td>`,b=>openIssues(b.id).map(i=>i.description).join("، ")],
+["deliv","التسليم",b=>`<td>${b.deliv?"✔ "+esc(b.deliv):"—"}</td>`,b=>b.deliv],
+["date","تاريخ الإنتاج",b=>`<td>${esc(b.date||"—")}</td>`,b=>b.date],
+["note","ملاحظات",b=>`<td class="nl">${esc(b.note||"")}</td>`,b=>b.note]];
+$("busHead").innerHTML="<tr>"+COLS.map(c=>`<th data-k="${c[0]}">${c[1]} ⇅</th>`).join("")+"</tr>";
+$("busHead").onclick=e=>{const k=e.target.dataset?.k;if(!k)return;sort.asc=sort.k===k?!sort.asc:true;sort.k=k;renderBuses()};
+function renderBuses(){
+ const r=busRows();{const n=db.buses.filter(b=>openIssues(b.id).length).length,bt=$("busIssOnly");bt.textContent=(issOnly?"✔ ":"⚠ ")+"بها نواقص مفتوحة ("+n+")";bt.className=issOnly?"danger":"secondary"}
+ $("busCards").classList.toggle("hidden",view!=="cards");$("busTableWrap").classList.toggle("hidden",view!=="table");
+ $("vCards").classList.toggle("on",view==="cards");$("vTable").classList.toggle("on",view==="table");
+ if(view==="cards")$("busCards").innerHTML=r.map(busCard).join("")||'<p class="muted">لا توجد باصات.</p>';
+ else $("busBody").innerHTML=r.map(b=>`<tr>${COLS.map(c=>c[2](b)).join("")}</tr>`).join("")||'<tr><td colspan="10" class="muted" style="padding:20px">لا توجد باصات.</td></tr>'
+}
+["busSearch"].forEach(x=>$(x).oninput=renderBuses);["busStatusFilter","busModelFilter","busQualFilter"].forEach(x=>$(x).onchange=renderBuses);
+$("busIssOnly").onclick=()=>{issOnly=!issOnly;renderBuses()};
+$("vCards").onclick=()=>{view="cards";renderBuses()};$("vTable").onclick=()=>{view="table";renderBuses()};
+const getBus=id=>db.buses.find(x=>x.id===id);
+window.fld=(id,k,v,re)=>{const b=getBus(id);if(!b)return;b[k]=v;persist();re?render():renderHome()};
+
+window.setQual=(id,v)=>{if(v==="مرفوض"){const w=prompt("سبب رفض الجودة:");if(!w||!w.trim()){render();return}const b=getBus(id);b.qual=v;b.note=w.trim()}else getBus(id).qual=v;save()};
+$("busCsv").onclick=()=>{
+ const h=COLS.map(c=>c[1]).join(","),r=busRows().map(b=>COLS.map(c=>c[3](b)).map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(","));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[h,...r].join("\n")],{type:"text/csv;charset=utf-8"}));a.download=`MCV-buses-${today()}.csv`;a.click()
+};
+$("busForm").onsubmit=e=>{e.preventDefault();let old=$("busId").value,code=$("busCode").value.trim();
+ if(db.buses.some(b=>b.code.toLowerCase()===code.toLowerCase()&&b.id!==old))return alert("رقم الباص مستخدم.");
+ if($("busQual").value==="مرفوض"&&!$("busNote").value.trim())return alert("اكتب سبب رفض الجودة في الملاحظات.");
+ const ob=old?db.buses.find(x=>x.id===old):null;if($("busStatus").value==="في الاختبارات"&&!(ob&&ob.status==="في الاختبارات")&&!(ob&&ob.qok))return alert("لا يمكن نقل الباص لقسم الاختبارات بدون OK جودة تشطيب.");
+ let b={...(ob||{}),id:old||uid(),code,model:$("busModel").value.trim(),date:$("busDate").value,status:$("busStatus").value,deliv:$("busDeliv").value,qual:$("busQual").value,note:$("busNote").value.trim(),station:$("busStation").value};norm(b);
+ if(old)db.buses[db.buses.findIndex(x=>x.id===old)]=b;else{db.buses.push(b);if($("busEnter1").checked&&b.status==="قيد الإنتاج")db.movements.push({id:uid(),busId:b.id,station:"1",entry:nowLocal(),exit:"",target:tgt(1),note:""})}const go=window._busGo;window._busGo=false;resetBus();save();toast("تم حفظ الباص");if(old||go)show("registry");else $("busCode").focus()};
+function resetBus(){$("busForm").reset();$("busMore").open=false;$("busEnter1").checked=true;$("busDup").innerHTML="";$("busId").value="";$("busDate").value=today();$("busHeading").textContent="إضافة باص";$("busCancel").classList.add("hidden")}
+$("busCancel").onclick=resetBus;
+
+$("busSaveOpen").onclick=()=>{window._busGo=true;if($("busForm").reportValidity())$("busForm").dispatchEvent(new Event("submit",{cancelable:true}));else window._busGo=false};
+$("busCode").addEventListener("input",()=>{const c=$("busCode").value.trim().toLowerCase(),d=c&&db.buses.find(b=>b.code.toLowerCase()===c&&b.id!==$("busId").value);$("busDup").innerHTML=d?`<span style="color:#D64545">⚠ الرقم موجود بالفعل</span> <a href="#" onclick="editBus('${esc(d.id)}');return false">فتح الباص</a>`:""});
+
+function renderBusAdd(){const ms={};db.buses.forEach(b=>{if(b.model)ms[b.model]=(ms[b.model]||0)+1});
+ $("modelChips").innerHTML=Object.entries(ms).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>`<div class="chip s0" onclick="$('busModel').value='${esc(x[0]).replace(/'/g,"")}'">${esc(x[0])}</div>`).join("");
+ $("busRecent").innerHTML=db.buses.slice(-5).reverse().map(b=>`<article class="card"><div class="top"><div><div class="numrow"><div class="bignum">${esc(b.code)}</div>${locTag(b)}</div><div class="sub">${esc(b.model||"بدون موديل")}</div></div><span class="badge">${esc(b.status)}</span></div><div class="cardactions"><button onclick="editBus('${esc(b.id)}')">تعديل</button><button class="danger" onclick="delBus('${esc(b.id)}')">حذف</button></div></article>`).join("")||'<p class="muted">لا توجد باصات بعد.</p>'}
+function busEvents(id){const b=db.buses.find(x=>x.id===id);if(!b)return "";const E=[];
+ if(b.qok8)E.push([b.qok8,"✔ OK جودة 8"]);
+ if(b.qok)E.push([b.qok,"✔ OK جودة تشطيب"]);if(b.ckdOk)E.push([b.ckdOk,"✔ OK CKD"]);
+ if(b.testSent)E.push([b.testSent,"🛣️ أُرسل للاختبارات"]);
+ if(b.testDone)E.push([b.testDone,"🛣️ انتهت الاختبارات — "+(b.testResult||"")]);
+ if(b.bdi&&b.bdi.sent)E.push([b.bdi.sent,"📤 أُرسل إلى الاستلام النهائي"]);
+ if(b.bdi&&b.bdi.ret)E.push([b.bdi.ret,"✔ OK جودة الاستلام النهائي"]);
+ if(b.deliv)E.push([b.deliv+"T23:59","🚚 تم التسليم"]);
+ E.sort((x,y)=>x[0].localeCompare(y[0]));
+ return E.map(x=>`<div class="step" style="--c:#7B61FF"><div class="dot"></div><div class="sbody"><b>${x[1]}</b><div class="muted">${esc(dateOf(x[0]))}${x[0].length>10&&!x[0].endsWith("T23:59")?" · "+tm(x[0]):""}</div></div></div>`).join("")}
+
+function qrMatrix(text){
+ const data=[...new TextEncoder().encode(text)],ECPB=[0,10,16,26,18,24,16,18,22,22,26],NB=[0,1,1,1,2,2,4,4,4,5,5];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const a=Math.floor(v/7)+2;r-=(25*a-10)*a-55;if(v>=7)r-=36}return r};
+ let ver=1;for(;ver<=10;ver++){const cap=Math.floor(raw(ver)/8)-ECPB[ver]*NB[ver];if(4+(ver<10?8:16)+8*data.length<=cap*8)break}
+ if(ver>10)return null;
+ const cap=Math.floor(raw(ver)/8)-ECPB[ver]*NB[ver],bits=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ put(4,4);put(data.length,ver<10?8:16);data.forEach(b=>put(b,8));
+ for(let i=0;i<4&&bits.length<cap*8;i++)bits.push(0);while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(""),2));
+ for(let p=0xEC;cw.length<cap;p^=0xEC^0x11)cw.push(p);
+ const EXP=[],LOG=[];let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D}
+ const mul=(a,b)=>a&&b?EXP[(LOG[a]+LOG[b])%255]:0;
+ const ecl=ECPB[ver],nb=NB[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb);
+ let gen=[1];for(let i=0;i<ecl;i++){const n=new Array(gen.length+1).fill(0);gen.forEach((c,j)=>{n[j]^=c;n[j+1]^=mul(c,EXP[i])});gen=n}
+ const rs=d=>{const r=new Array(ecl).fill(0);d.forEach(b=>{const f=b^r.shift();r.push(0);gen.slice(1).forEach((c,j)=>r[j]^=mul(c,f))});return r};
+ const blocks=[];for(let i=0,k=0;i<nb;i++){const dat=cw.slice(k,k+sl-ecl+(i<ns?0:1));k+=dat.length;const e=rs(dat);if(i<ns)dat.push(0);blocks.push(dat.concat(e))}
+ const out=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-ecl||j>=ns)out.push(b[i])});
+ const N=ver*4+17,M=Array.from({length:N},()=>new Array(N).fill(false)),F=Array.from({length:N},()=>new Array(N).fill(false));
+ const set=(x,y,v)=>{if(x>=0&&y>=0&&x<N&&y<N){M[y][x]=v;F[y][x]=true}};
+ for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,d!==2&&d!==4)}};
+ finder(3,3);finder(N-4,3);finder(3,N-4);
+ if(ver>1){const na=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(na*2-2))*2,pos=[6];for(let p=N-7;pos.length<na;p-=step)pos.splice(1,0,p);
+  pos.forEach((a,i)=>pos.forEach((b,j)=>{if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}))}
+ const fmt=mask=>{const d=mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>9)*0x537);const b=((d<<10)|r)^0x5412,g=i=>((b>>i)&1)!==0;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,true)};
+ fmt(0);
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const v=((b>>i)&1)!==0,a=N-11+i%3,c=Math.floor(i/3);set(a,c,v);set(c,a,v)}}
+ let k=0;for(let right=N-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<N;vert++)for(let j=0;j<2;j++){const xx=right-j,up=((right+1)&2)===0,yy=up?N-1-vert:vert;if(!F[yy][xx]&&k<out.length*8){M[yy][xx]=((out[k>>3]>>(7-(k&7)))&1)!==0;k++}}}
+ const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ const pen=m=>{let p=0;for(let y=0;y<N;y++){let run=1;for(let x=1;x<N;x++){if(m[y][x]===m[y][x-1]){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+  for(let x=0;x<N;x++){let run=1;for(let y=1;y<N;y++){if(m[y][x]===m[y-1][x]){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+  for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++)if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])p+=3;return p};
+ let best=null,bm=0,bp=1e9;for(let mk=0;mk<8;mk++){const T=M.map(r=>r.slice());for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MK[mk](x,y))T[y][x]=!T[y][x];const p=pen(T);if(p<bp){bp=p;best=T;bm=mk}}
+ fmt(bm);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(F[y][x]&&!(best[y][x]===M[y][x]))best[y][x]=M[y][x];
+ return best}
+
+function drawQr(){const u=$("shUrl").value.trim(),cv=$("shQr"),m=u?qrMatrix(u):null;if(!m){cv.width=cv.height=0;$("shQrNote").textContent=u?"الرابط طويل جداً لرمز QR.":"اكتب الرابط لإظهار رمز QR.";return}
+ const s=10,q=4,n=m.length,c=cv.getContext("2d");cv.width=cv.height=(n+2*q)*s;c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#000";m.forEach((r,y)=>r.forEach((v,x)=>{if(v)c.fillRect((x+q)*s,(y+q)*s,s,s)}));$("shQrNote").textContent="يمسحه الزميل بكاميرا الموبايل لفتح التطبيق"}
+$("shUrl").value=location.href.split("#")[0].split("?")[0];$("shUrl").oninput=drawQr;
+$("shSend").onclick=async()=>{const u=$("shUrl").value.trim();if(!u)return alert("اكتب رابط التطبيق أولاً.");const d={title:"خروج إنتاجية التشطيب",text:"رابط تطبيق خروج إنتاجية التشطيب:",url:u};if(navigator.share){try{await navigator.share(d);return}catch(e){if(e&&e.name==="AbortError")return}}copyText(u)};
+$("shCopy").onclick=()=>copyText($("shUrl").value.trim());
+window.goMoves=()=>show("moves");
+window.editBus=id=>{let b=getBus(id);if(!b)return;show("buses");$("busId").value=b.id;$("busCode").value=b.code;$("busModel").value=b.model||"";$("busDate").value=b.date||"";$("busStatus").value=b.status;$("busDeliv").value=b.deliv;$("busQual").value=b.qual;$("busNote").value=b.note;$("busStation").value=b.station||"";$("busMore").open=true;$("busEnter1").checked=false;$("busHeading").textContent="تعديل باص";$("busCancel").classList.remove("hidden");scrollTo(0,0)};
+const PWK="MCV_WIPE_PW";
+async function sha(t){if(window.crypto&&crypto.subtle){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}let h=5381;for(const c of t)h=((h<<5)+h+c.charCodeAt(0))>>>0;return"f"+h.toString(16)}
+function askPw(msg){return new Promise(res=>{const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px";o.innerHTML=`<div style="background:#fff;border-radius:16px;padding:20px;max-width:360px;width:100%;direction:rtl"><h3 style="margin:0 0 10px">🔑 كلمة المرور</h3><p style="margin:0 0 12px;white-space:pre-line">${esc(msg)}</p><input type="password" id="pwIn" autocomplete="off" style="width:100%;margin-bottom:12px"><div class="actions"><button type="button" class="redb" id="pwOk">تأكيد</button><button type="button" class="secondary" id="pwNo">إلغاء</button></div></div>`;document.body.appendChild(o);const i=o.querySelector("#pwIn");i.focus();const done=v=>{o.remove();res(v)};o.querySelector("#pwOk").onclick=()=>done(i.value);o.querySelector("#pwNo").onclick=()=>done(null);i.onkeydown=e=>{if(e.key==="Enter")done(i.value)}})}
+let pwFails=0,pwLock=0;
+async function setPw(key){key=key||PWK;const p1=await askPw("اختر كلمة مرور جديدة (4 أحرف على الأقل):");if(p1===null)return false;if(p1.length<4){alert("كلمة المرور قصيرة جدًا.");return false}const p2=await askPw("أعد كتابة كلمة المرور للتأكيد:");if(p2===null)return false;if(p1!==p2){alert("كلمتا المرور غير متطابقتين.");return false}localStorage.setItem(key,await sha("MCV|"+p1));return true}
+async function checkPw(msg){if(Date.now()<pwLock){alert("محاولات كثيرة خاطئة. انتظر دقيقة ثم حاول مرة أخرى.");return false}const p=await askPw(msg);if(p===null)return false;if(await sha("MCV|"+p)===localStorage.getItem(PWK)){pwFails=0;return true}pwFails++;if(pwFails>=3){pwFails=0;pwLock=Date.now()+60000}alert("كلمة المرور غير صحيحة.");return false}
+$("wipePw").onclick=async()=>{if(!localStorage.getItem(PWK)){if(await setPw())toast("✔ تم تعيين كلمة المرور");return}if(!await checkPw("أدخل كلمة المرور الحالية:"))return;if(await setPw())toast("✔ تم تغيير كلمة المرور")};
+async function newMonth(){const cur=today().slice(0,7);if(!db.buses.length&&!db.movements.length&&!db.issues.length)return alert("لا توجد بيانات لبدء شهر جديد.");
+if(!confirm("📅 بدء شهر جديد (1 من 2)\nسيتم حفظ ملخص كل شهر فيه نشاط في أرشيف التقارير الشهرية، ثم تفريغ الباصات والحركات والنواقص وسجل الخروج لتبدأ إنتاجية جديدة.\nهل تريد المتابعة؟"))return;
+if(!localStorage.getItem(PWK)){alert("عيّن كلمة مرور الحذف أولًا من زر «🔑 كلمة مرور الحذف».");return}
+if(!await checkPw("أدخل كلمة المرور لبدء شهر جديد:"))return;
+if(!confirm("📅 التأكيد الأخير (2 من 2)\nستُنزَّل نسخة احتياطية كاملة ثم تبدأ إنتاجية جديدة. المتابعة؟"))return;
+try{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...db},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`MCV-backup-before-newmonth-${today()}.json`;a.click()}catch(e){if(!confirm("تعذر تنزيل النسخة الاحتياطية. المتابعة بدونها؟"))return}
+syncCkdLog();const ms=new Set();db.buses.forEach(b=>{if(b.deliv)ms.add(b.deliv.slice(0,7))});db.movements.forEach(m=>{if(m.entry)ms.add(dateOf(m.entry).slice(0,7));if(m.exit)ms.add(dateOf(m.exit).slice(0,7))});db.issues.forEach(i=>{if(i.date)ms.add(i.date.slice(0,7))});
+db.archive=db.archive||{};ms.forEach(ym=>{if(!/^\d{4}-\d{2}$/.test(ym))return;const R=monthData(ym).filter(r=>r.prod.length||r.ent.length||r.ext.length||r.late.length);const issN=db.issues.filter(i=>(i.date||"").slice(0,7)===ym&&i.type==="نقص").length;if(!R.length&&!issN)return;db.archive[ym]={at:nowLocal(),issN,R:R.map(r=>({i:r.i,prod:r.prod,prodR:r.prodR,ent:r.ent,ext:r.ext,lateN:r.late.length})),ckdLog:(db.ckdLog||[]).filter(e=>(e.at||"").slice(0,7)===ym)}});
+db.buses=[];db.movements=[];db.issues=[];db.ckd=[];db.ckdLog=[];db.ckdReset=nowLocal();save();toast("📅 بدأ شهر جديد — أُرشف التقرير الشهري")}
+const wipeFlow=async(full)=>{const word=full?"حذف الكل":"حذف",extra=full?"\nويشمل ذلك سجل الباصات الخارجة وكل بيانات التقارير.":"";const nb=db.buses.length,nm=db.movements.length,ni=db.issues.length,nc=(db.ckd||[]).length;if(!nb&&!nc&&!(full&&(db.ckdLog||[]).length))return alert("لا توجد بيانات لحذفها.");
+if(!localStorage.getItem(PWK)){alert("لم تُعيَّن كلمة مرور للحذف بعد. عيّن كلمة مرور أولًا.");if(await setPw())toast("✔ تم تعيين كلمة المرور — اضغط الحذف مرة أخرى");return}
+if(!await checkPw("أدخل كلمة المرور لمتابعة حذف جميع الباصات:"))return;
+if(!confirm("⚠ التأكيد 1 من 3\nسيتم حذف جميع الباصات ("+nb+") مع "+nm+" حركة و"+ni+" نقص."+extra+"\nهل تريد المتابعة؟"))return;
+if(!confirm("⚠ التأكيد 2 من 3\nلا يمكن التراجع عن الحذف (تُنزَّل نسخة احتياطية قبله).\nهل أنت متأكد تمامًا؟"))return;
+const w=prompt("⚠ التأكيد 3 من 3\nاكتب: "+word+"\nلتأكيد الحذف نهائيًا");if(w===null||w.trim()!==word){toast("تم إلغاء الحذف");return}
+try{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...db},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`MCV-backup-before-wipe-${today()}.json`;a.click()}catch(e){if(!confirm("تعذر تنزيل النسخة الاحتياطية. المتابعة بدونها؟"))return}
+db.buses=[];db.movements=[];db.issues=[];db.ckd=[];if(full){db.ckdLog=[];db.ckdReset=""}save();toast(full?"🗑 تم حذف كل البيانات والتقارير":"🗑 تم حذف جميع الباصات")};
+$("newMonth").onclick=newMonth;$("wipeAll").onclick=()=>wipeFlow(false);$("wipeFull").onclick=()=>wipeFlow(true);
+window.delBus=id=>{const b=db.buses.find(x=>x.id===id);if(!b)return;const mv=db.movements.filter(m=>m.busId===id).length,is=db.issues.filter(i=>i.busId===id).length;
+ if(!confirm("حذف الباص "+b.code+" نهائيًا؟\nسيُحذف معه "+mv+" حركة و"+is+" نقص، ولا يمكن التراجع."))return;
+ db.buses=db.buses.filter(x=>x.id!==id);db.movements=db.movements.filter(m=>m.busId!==id);db.issues=db.issues.filter(i=>i.busId!==id);save();toast("تم حذف الباص نهائيًا")};
+
+function moveCard(m){
+ const {a,late,over,el}=moveInfo(m),rv=["8","11"].includes(String(m.station)),c=over?"#A64821":a===null?"#2F80ED":late?"#F2994A":"#2E9E5B";
+ return `<article class="card ${rv?"review":""}${over?" over":""}" style="--c:${c}"><div class="top"><div><div class="bignum">${esc(name(m.busId))}</div><div class="sub">محطة ${esc(m.station)} ${rv?'<span class="badge soft">'+(parseInt(m.station)===11?"مراجعة جودة · خروج نهائي":"مراجعة جودة")+'</span>':""}</div></div>
+ <span class="badge" style="--c:${c}">${over?"🚨 تجاوز المحطة":a===null?"⚙ قيد التنفيذ":late?"⏰ متأخرة":"✔ ضمن الهدف"}</span></div>
+ <div class="item"><b>الدخول:</b> ${esc(fmt(m.entry))}</div><div class="item"><b>الخروج:</b> ${esc(fmt(m.exit))}</div>
+ <div class="item"><b>الهدف:</b> ${esc(m.target)} دقيقة · <b>الفعلي:</b> ${a===null?(el===null?"—":el+" دقيقة (جارية)"):a+" دقيقة"} ${over?`<span class="badge open">+${el-m.target} دقيقة زيادة</span>`:""}</div>
+ ${m.parts?`<div class="item"><span class="badge ${m.installed?"okb":"open"}">🎨 ${esc(m.partsText||"")}</span> ${m.installed?`<span class="badge okb">✔ تم التركيب · ${esc(fmt(m.installed))}</span>`:`<span class="badge open">${paintLate(m)?"تأخر التركيب · "+paintAge(m)+" دقيقة":"لم يتم التركيب"}</span>`}</div>`:""}${!bq11(m)&&Number(m.station)===11&&!m.exit?`<div class="item"><span class="badge open">⛔ مطلوب OK جودة تشطيب قبل الخروج النهائي</span></div>`:""}${bq11(m)&&Number(m.station)===11?`<div class="item"><span class="badge oky">✔ OK جودة تشطيب</span></div>`:""}${!bq8(m)&&Number(m.station)===8&&!m.exit?`<div class="item"><span class="badge open">⛔ مطلوب OK جودة 8 قبل الانتقال</span></div>`:""}${bq8(m)?`<div class="item"><span class="badge oky">✔ OK جودة 8 · ${esc(fmt(bq8(m)))}</span></div>`:""}${m.note?`<div class="item"><b>ملاحظات:</b> ${esc(m.note)}</div>`:""}
+ <div class="cardactions">${a===null&&el!==null?moveBtns(m):m.parts?partsUI(m,esc(m.id),""):""}<button class="danger" onclick="delMove('${esc(m.id)}')">حذف</button></div></article>`
+}
+let moveView="list",phase="all";
+const phaseOf=m=>{const n=parseInt(m.station);return n>=1&&n<=8?"1":n>=9&&n<=11?"2":"x"};
+const phaseName=s=>{const n=parseInt(s);return n>=1&&n<=8?"المرحلة الأولى":n>=9&&n<=11?"المرحلة الثانية":""};
+function finalExit(m){if(parseInt(m.station)===11&&m.exit){const b=db.buses.find(x=>x.id===m.busId);if(b){b.station="11";b.ckdAt=nowLocal();if(b.status!=="مكتملة"){b.status="مكتملة";return true}}}return false}
+function partsUI(m,id,sz){const on=!!m.parts;return `<input class="partsin${sz}" value="${esc(m.partsText||"")}" placeholder="🎨 …" aria-label="الجزء الناقص" onchange="partsSet('${id}',this.value)"><label class="instchk"><input type="checkbox" ${m.installed?"checked":""} ${on?"":"disabled"} onchange="partsInstalled('${id}',this.checked)"> تم التركيب</label>`}
+window.partsSet=(id,v)=>{const m=db.movements.find(x=>x.id===id);if(!m)return;const t=(v||"").trim();if(t){if(!m.parts)m.parts=nowLocal();m.partsText=t}else{m.parts="";m.partsText="";m.installed=""}save()};
+window.partsInstalled=(id,v)=>{const m=db.movements.find(x=>x.id===id);if(!m||!m.parts)return;m.installed=v?nowLocal():"";save();if(v)toast("✔ تم تسجيل التركيب")};
+function moveBtns(m){const id=esc(m.id);const bb=db.buses.find(x=>x.id===m.busId)||{};const q8=parseInt(m.station)===11?`<button class="${bb.qok?"yel":"redb"}" onclick="ok11Set('${id}')">${bb.qok?"↩ إلغاء OK جودة تشطيب":"✔ OK جودة تشطيب"}</button><button class="${bb.ckdOk?"yel":"redb"}" onclick="ckdOkSet('${esc(m.busId)}')">${bb.ckdOk?"↩ إلغاء OK CKD":"✔ OK CKD"}</button>`:parseInt(m.station)===8?`<button class="${(db.buses.find(x=>x.id===m.busId)||{}).qok8?"yel":"redb"}" onclick="ok8Set('${id}')">${(db.buses.find(x=>x.id===m.busId)||{}).qok8?"↩ إلغاء OK جودة 8":"✔ OK جودة 8"}</button>`:"";return q8+ parseInt(m.station)===11?`<button class="green" onclick="nextStation('${id}')">🏁 خروج نهائي</button>`:`<button class="green" onclick="nextStation('${id}')">➡ التالية</button>${partsUI(m,id,"")}`}
+function renderPhases(base){
+ const P=[["all","🗂 كل المحطات","",base],["1","① من محطة 1 إلى 8","مراجعة جودة عند المحطة 8",base.filter(m=>phaseOf(m)==="1")],["2","② من محطة 9 إلى 11","مراجعة جودة وخروج نهائي عند 11",base.filter(m=>phaseOf(m)==="2")]];
+ $("phases").innerHTML=P.map(p=>{const run=p[3].filter(m=>!m.exit).length,ov=p[3].filter(m=>moveInfo(m).over).length;return `<div class="phase${phase===p[0]?" on":""}" onclick="setPhase('${p[0]}')"><b>${p[1]}</b><div class="muted">${p[2]||"&nbsp;"}</div><div class="pn"><span>${p[3].length}<small>حركة</small></span><span>${run}<small>داخل الآن</small></span><span class="${ov?"red":""}">${ov}<small>تجاوز</small></span></div></div>`}).join("")
+}
+window.setPhase=p=>{phase=p;renderMoves()};
+const p2=n=>String(n).padStart(2,"0");
+const nowLocal=()=>{const d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes())};
+const tm=x=>x?new Date(x).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}):"—";
+function journeyCard(id,ms){
+ const S=[...ms].sort((a,b)=>(a.entry||"").localeCompare(b.entry||"")),cur=S.find(m=>!m.exit);
+ let total=0;const steps=S.map((m,k)=>{
+  const i=moveInfo(m),mins=i.a!==null?i.a:(i.el||0);total+=mins;
+  const c=i.over?"#A64821":i.a===null?"#2F80ED":i.late?"#F2994A":"#2E9E5B";
+  const lab=i.over?"🚨 تجاوز":i.a===null?"⚙ جارية":i.late?"⏰ متأخرة":"✔ ضمن الهدف";
+  const prev=S[k-1],gap=prev&&prev.exit?duration(prev.exit,m.entry):null;
+  return (gap!==null&&gap>0?`<div class="gapline">⏳ انتقال ${gap} دقيقة</div>`:"")+`<div class="step" style="--c:${c}"><div class="dot"></div><div class="sbody"><b>محطة ${esc(m.station)}</b> <span class="badge" style="--c:${c}">${lab}</span><div class="muted">${esc(dateOf(m.entry))} · ${tm(m.entry)} ← ${m.exit?tm(m.exit):"الآن"} · ${mins} د من ${esc(m.target)} د</div></div></div>`}).join("");
+ const path=S.map(m=>esc(m.station)).join(" ← ");
+ return `<article class="card" style="--c:${cur?"#2F80ED":"#2E9E5B"}"><div class="top"><div><div class="bignum">${esc(name(id))}</div><div class="sub">${S.length} محطة · إجمالي ${total} دقيقة</div></div><span class="badge">${cur?"الآن في محطة "+esc(cur.station):"✔ أنهى المسار"}</span></div><div class="path">${path}</div>${steps}${busEvents(id)}${cur?`<div class="cardactions">${moveBtns(cur)}</div>`:""}</article>`
+}
+window.exitNow=id=>{if(!workOK())return;const m=db.movements.find(x=>x.id===id);if(!m||m.exit)return;if(need8(m))return;const n=nowLocal();if(duration(m.entry,n)===null)return alert("وقت الدخول بعد الوقت الحالي.");m.exit=n;const fin=finalExit(m);save();toast(fin?"تم الخروج النهائي — الحالة: مكتملة":"تم تسجيل الخروج")};
+window.nextStation=id=>{if(!workOK())return;{const m0=db.movements.find(x=>x.id===id);if(m0&&!m0.exit&&need8(m0))return}
+ const m=db.movements.find(x=>x.id===id);if(!m||m.exit)return;
+ if(parseInt(m.station)===11){const n=nowLocal();if(duration(m.entry,n)===null)return alert("وقت الدخول بعد الوقت الحالي.");if(!confirm("المحطة 11 هي مراجعة الجودة والخروج النهائي. تسجيل الخروج النهائي للباص "+name(m.busId)+"؟"))return;m.exit=n;finalExit(m);save();toast("تم الخروج النهائي — الحالة: مكتملة");return}
+ const sug=/^\d+$/.test(String(m.station).trim())?String(+m.station+1):"";
+ const ns=prompt("المحطة التالية للباص "+name(m.busId)+":",sug);if(!ns||!ns.trim())return;
+ const tg=prompt("الزمن المستهدف في المحطة "+ns.trim()+" بالدقائق:",String(m.target));if(tg===null)return;
+ const t=Number(tg);if(String(tg).trim()===""||!Number.isFinite(t)||t<0)return alert("زمن غير صحيح");
+ const n=nowLocal();if(duration(m.entry,n)===null)return alert("وقت الدخول بعد الوقت الحالي.");
+ m.exit=n;db.movements.push({id:uid(),busId:m.busId,station:ns.trim(),entry:n,exit:"",target:t,note:""});save();toast("تم النقل إلى محطة "+ns.trim())
+};
+
+const stT=()=>db.stT&&typeof db.stT==="object"?db.stT:(db.stT={});
+const tgt=n=>{const v=Number(stT()[n]);if(Number.isFinite(v)&&v>0)return v;const l=[...db.movements].reverse().find(m=>Number(m.station)===n&&Number(m.target)>0);return l?Number(l.target):30};
+window.setStT=n=>{const v=prompt("الزمن المستهدف الافتراضي للمحطة "+n+" بالدقائق:",String(tgt(n)));if(v===null)return;const t=Number(v);if(v.trim()===""||!Number.isFinite(t)||t<=0)return alert("زمن غير صحيح");stT()[n]=t;save();toast("تم حفظ الهدف الافتراضي")};
+window.enterAt=n=>{$("qSt").value=String(n);$("qBus").focus();$("qBus").scrollIntoView({block:"center"})};
+$("qGo").onclick=()=>{if(!workOK())return;const id=$("qBus").value,n=Number($("qSt").value),b=db.buses.find(x=>x.id===id);if(!b)return alert("اختر الباص أولاً");const lr=lockReason(b,"prod");if(lr)return alert("لا يمكن إدخال الباص المحطة: "+lr);if(db.movements.some(m=>m.busId===id&&m.entry&&!m.exit))return alert("الباص داخل محطة بالفعل.");db.movements.push({id:uid(),busId:id,station:String(n),entry:nowLocal(),exit:"",target:tgt(n),note:""});save();toast("تم إدخال الباص "+b.code+" المحطة "+n)};
+window.quickNext=id=>{if(!workOK())return;const m=db.movements.find(x=>x.id===id);if(!m||m.exit)return;if(need8(m))return;const n=parseInt(m.station);if(n>=11)return nextStation(id);const now=nowLocal();if(duration(m.entry,now)===null)return alert("وقت الدخول بعد الوقت الحالي.");m.exit=now;db.movements.push({id:uid(),busId:m.busId,station:String(n+1),entry:now,exit:"",target:tgt(n+1),note:""});save();toast("تم النقل إلى محطة "+(n+1))};
+function renderHol(){const h=holidays().slice().sort();$("holList").innerHTML=h.map(d=>`<span class="numchip">${esc(d)} <a href="#" onclick="holDel('${d}');return false" aria-label="حذف">✕</a></span>`).join("")||"<span class='muted'>لا توجد.</span>"}
+window.holDel=d=>{db.holidays=holidays().filter(x=>x!==d);save()};
+$("holAdd").onclick=()=>{const v=$("holDate").value;if(!v)return alert("اختر التاريخ");if(!holidays().includes(v))holidays().push(v);$("holDate").value="";save()};
+$("holReset").onclick=()=>{if(confirm("استعادة قائمة الإجازات الافتراضية؟")){db.holidays=DEF_HOL.slice();save()}};
+function renderBoard(){renderHol();
+ const pb=$("qBus").value,ps=$("qSt").value,open=db.movements.filter(m=>m.entry&&!m.exit),busy=new Set(open.map(m=>m.busId));
+ $("qBus").innerHTML='<option value="">اختر الباص…</option>'+db.buses.filter(b=>!busy.has(b.id)&&b.status!=="متوقفة"&&!lockReason(b,"prod")).map(b=>`<option value="${esc(b.id)}">${esc(b.code)}${b.model?" — "+esc(b.model):""}</option>`).join("");
+ $("qSt").innerHTML=Array.from({length:11},(_,j)=>`<option value="${j+1}">محطة ${j+1}</option>`).join("");
+ if(pb)$("qBus").value=pb;$("qSt").value=ps||"1";
+ $("board").innerHTML=Array.from({length:11},(_,j)=>{const n=j+1,ins=open.filter(m=>Number(m.station)===n);
+  const rows=ins.map(m=>{const i=moveInfo(m),c=i.over?"#A64821":i.late?"#F2994A":"#2E9E5B",el=i.el===null?0:i.el,id=esc(m.id);
+   return `<div class="brow" style="--c:${c}"><b>${esc(name(m.busId))}</b><span class="t">${el} / ${esc(m.target)} د${i.over?" 🚨":""}</span>${n===8?`<button class="${bq8(m)?"yel":"redb"} sm" onclick="ok8Set('${id}')">${bq8(m)?"✔ OK 8":"OK جودة 8"}</button>`:""}${n===11?`<button class="${bq11(m)?"yel":"redb"} sm" onclick="ok11Set('${id}')">${bq11(m)?"✔ OK تشطيب":"OK جودة تشطيب"}</button>`:""}${n===11?`<button class="green sm" onclick="nextStation('${id}')">🏁 خروج نهائي</button>`:`<button class="green sm" onclick="quickNext('${id}')">➡ التالية</button>${partsUI(m,id," sm")}`}</div>`}).join("");
+  return `<div class="stc${ins.length?" has":""}"><div class="sth"><b>${n}</b><span>${n===11?"جودة · خروج نهائي":n===8?"مراجعة جودة":""}</span><button type="button" class="secondary sm" onclick="setStT(${n})">⏱ ${tgt(n)}د</button></div>${rows||'<div class="muted">فارغة</div>'}<button type="button" class="navy sm" onclick="enterAt(${n})">＋ إدخال باص</button></div>`}).join("")}
+function renderMoves(){
+ let d=$("moveDateFilter").value,b=$("moveBusFilter").value,r=$("moveResFilter").value;
+ let base=db.movements.filter(m=>(!d||dateOf(m.entry)===d)&&(!b||m.busId===b)&&(!r||moveInfo(m).state===r)).sort((a,b)=>(b.entry||"").localeCompare(a.entry||""));
+ renderPhases(base);let rows=base.filter(m=>phase==="all"||phaseOf(m)===phase);
+ $("moveCards").classList.toggle("hidden",moveView!=="list");$("journeyCards").classList.toggle("hidden",moveView!=="journey");$("mvList").classList.toggle("on",moveView==="list");$("mvJourney").classList.toggle("on",moveView==="journey");
+ if(moveView==="list")$("moveCards").innerHTML=rows.map(moveCard).join("")||'<p class="muted">لا توجد حركات.</p>';
+ else{const by={};rows.forEach(m=>(by[m.busId]=by[m.busId]||[]).push(m));$("journeyCards").innerHTML=Object.entries(by).map(([id,ms])=>journeyCard(id,ms)).join("")||'<p class="muted">لا توجد حركات.</p>'}
+}
+["moveDateFilter","moveBusFilter","moveResFilter"].forEach(x=>$(x).onchange=renderMoves);
+$("mvList").onclick=()=>{moveView="list";renderMoves()};$("mvJourney").onclick=()=>{moveView="journey";renderMoves()};
+window.delMove=id=>{if(confirm("حذف الحركة؟")){db.movements=db.movements.filter(x=>x.id!==id);save()}};
+
+let issSt="",issPhotos=[];
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.6))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function renderPhotoPrev(){$("issuePhotoPrev").innerHTML=issPhotos.map((p,j)=>`<div class="ph"><img src="${p}"><button type="button" onclick="rmPhoto(${j})">✕</button></div>`).join("")}
+$("issuePhotoIn").onchange=async e=>{for(const f of [...e.target.files]){if(issPhotos.length>=3){toast("الحد الأقصى 3 صور");break}try{issPhotos.push(await shrink(f))}catch(_){toast("تعذر قراءة الصورة")}}e.target.value="";renderPhotoPrev()};
+window.rmPhoto=j=>{issPhotos.splice(j,1);renderPhotoPrev()};
+window.viewPhoto=(id,j)=>{const i=db.issues.find(x=>x.id===id);if(!i||!i.photos||!i.photos[j])return;$("photoBox").innerHTML=`<img src="${i.photos[j]}">`;$("photoBox").classList.remove("hidden")};
+$("photoBox").onclick=()=>$("photoBox").classList.add("hidden");
+const daysAgo=d=>Math.max(0,Math.floor((new Date(today())-new Date(d))/864e5));
+function renderIssues(){
+ const d=$("issueDateFilter").value,q=($("issueSearch").value||"").trim().toLowerCase();
+ const all=db.issues,openN=all.filter(i=>i.status==="مفتوحة"),old=openN.filter(i=>daysAgo(i.date)>=3);
+ $("issueStats").innerHTML=[["مفتوحة",openN.length,"#F2994A"],["متأخرة 3 أيام+",old.length,"#A64821"],["سُجلت اليوم",all.filter(i=>i.date===today()).length,"#2F80ED"],["مغلقة",all.length-openN.length,"#2E9E5B"]].map(x=>`<div class="issStat" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ document.querySelectorAll("#issueSeg button").forEach(x=>x.classList.toggle("on",x.dataset.s===issSt));
+ const rows=all.filter(i=>(!d||i.date===d)&&(!issSt||i.status===issSt)&&(!q||(name(i.busId)+" "+(i.code||"")+" "+(i.description||"")).toLowerCase().includes(q))).sort((a,b)=>(a.status===b.status?0:a.status==="مفتوحة"?-1:1)||(b.date||"").localeCompare(a.date||""));
+ $("issueCards").innerHTML=rows.map(i=>{const op=i.status==="مفتوحة",c=op?"#F2994A":"#2E9E5B",n=daysAgo(i.date);
+ return `<article class="icard" style="--c:${c}"><div class="ih"><div><div class="bignum" style="font-size:28px">${esc(name(i.busId))}</div></div><span class="badge" style="--c:${c}">${op?"مفتوحة":"✔ مغلقة"}</span></div>
+ <div class="desc">${esc(i.description)}</div>${(i.photos&&i.photos.length)?`<div class="thumbs">${i.photos.map((p,j)=>`<img class="thumb" src="${p}" alt="صورة النقص" onclick="viewPhoto('${esc(i.id)}',${j})">`).join("")}</div>`:""}
+ <div class="meta">${i.code?`<span>🔖 ${esc(i.code)}</span>`:""}${i.station?`<span>📍 محطة ${esc(i.station)}</span>`:""}<span>📅 ${esc(i.date)}</span>${op?`<span class="${n>=3?"old":""}">⏱ ${n?"منذ "+n+" يوم":"اليوم"}</span>`:""}</div>
+ ${histHtml(i)}<div class="cardactions">${op?`<button class="green" onclick="closeIssue('${esc(i.id)}')">✔ إغلاق</button>`:""}<button onclick="editIssue('${esc(i.id)}')">✏ تعديل</button><button class="danger" onclick="delIssue('${esc(i.id)}')">🗑 حذف</button></div></article>`}).join("")||'<p class="muted">لا توجد نواقص مطابقة.</p>'
+}
+$("issueDateFilter").onchange=renderIssues;$("issueSearch").oninput=renderIssues;
+document.querySelectorAll("#issueSeg button").forEach(x=>x.onclick=()=>{issSt=x.dataset.s;renderIssues()});
+$("issueToggle").onclick=()=>{const p=$("issueFormPanel");if(p.classList.contains("hidden")){resetIssue(true)}else{p.classList.add("hidden")}};
+$("issueForm").onsubmit=e=>{e.preventDefault();let old=$("issueId").value,i={id:old||uid(),busId:$("issueBus").value,type:"نقص",date:$("issueDate").value,station:$("issueStation").value.trim(),status:$("issueStatus").value,description:$("issueDescription").value.trim(),photos:issPhotos.slice(),code:$("issueCode").value.trim()};
+ if(old){const o=db.issues.find(x=>x.id===old)||{};i.history=(o.history||[]).slice();const ch=Object.keys(FLD).filter(k=>String(o[k]||"")!==String(i[k]||"")).map(k=>FLD[k]+": "+(k==="busId"?name(o[k]):(o[k]||"—"))+" ← "+(k==="busId"?name(i[k]):(i[k]||"—")));if((o.photos||[]).length!==i.photos.length)ch.push("الصور: "+(o.photos||[]).length+" ← "+i.photos.length);if(o.status!==i.status&&!ch.length)ch.push("");hist(i,o.status!==i.status?(i.status==="مغلقة"?"✔ إغلاق النقص":"↩ إعادة فتح النقص"):"✏ تعديل النقص",ch.join(" | "));db.issues[db.issues.findIndex(x=>x.id===old)]=i}else{hist(i,"🆕 تسجيل النقص",i.description);db.issues.push(i)}resetIssue();save();toast("تم حفظ النقص")};
+function resetIssue(open){$("issueForm").reset();issPhotos=[];renderPhotoPrev();$("issueFormPanel").classList.toggle("hidden",open!==true);$("issueId").value="";$("issueDate").value=today();$("issueHeading").textContent="تسجيل نقص";}
+$("issueCancel").onclick=()=>resetIssue();
+window.closeIssue=id=>{const ci=db.issues.find(x=>x.id===id);ci.status="مغلقة";hist(ci,"✔ إغلاق النقص","من صفحة النواقص");save();toast("تم إغلاق المشكلة")};
+window.editIssue=id=>{let i=db.issues.find(x=>x.id===id);if(!i)return;$("issueId").value=i.id;$("issueBus").value=i.busId;$("issueDate").value=i.date;$("issueStation").value=i.station||"";$("issueStatus").value=i.status;$("issueDescription").value=i.description;$("issueCode").value=i.code||"";issPhotos=(i.photos||[]).slice();renderPhotoPrev();$("issueFormPanel").classList.remove("hidden");$("issueHeading").textContent="تعديل النقص";scrollTo(0,0)};
+window.delIssue=id=>{if(confirm("حذف سجل المشكلة؟")){db.issues=db.issues.filter(x=>x.id!==id);save()}};
+
+function nums(arr){return arr.length?`<div class="nums">${arr.map(x=>`<span class="numchip ${x.c||""}">${esc(x.t)}</span>`).join("")}</div>`:"<p class='muted'>لا يوجد.</p>"}
+function lblBus(c){const b=db.buses.find(x=>x.code===c),l=b&&curLoc(b);return l?c+" ("+l+")":c}
+function dayData(d){
+ const ms=db.movements.filter(m=>dateOf(m.entry)===d),outs=db.movements.filter(m=>dateOf(m.exit)===d),prodR=db.buses.filter(b=>b.deliv===d).map(b=>b.code);
+ return{ms,prodR,ent:[...new Set(ms.map(m=>name(m.busId)))].map(lblBus),ext:[...new Set(outs.map(m=>name(m.busId)))].map(lblBus),prod:prodR.map(lblBus),late:ms.filter(m=>moveInfo(m).late),open:db.issues.filter(i=>i.date===d&&i.status==="مفتوحة")}
+}
+const J=a=>a.length?a.join("، "):"لا يوجد";
+function report(){
+ let d=$("reportDate").value||today();$("reportDate").value=d;
+ const D=dayData(d),ox=t=>D.open.filter(i=>i.type===t).length;
+ $("report").innerHTML=`<div class="metrics hidePrint">${[[D.prod.length,"إنتاجية اليوم"],[D.ent.length,"دخول"],[D.ext.length,"خروج"],[D.late.length,"حركات متأخرة"],[ox("نقص"),"نواقص مفتوحة"]].map(x=>`<div class="metric"><strong>${x[0]}</strong>${x[1]}</div>`).join("")}</div>
+ <h3>إنتاجية اليوم — تم التسليم (${D.prod.length})</h3>${nums(D.prod.map(t=>({t,c:"g"})))}
+ <h3>الدخول — أرقام الباصات (${D.ent.length})</h3>${nums(D.ent.map(t=>({t})))}
+ <h3>الخروج — أرقام الباصات (${D.ext.length})</h3>${nums(D.ext.map(t=>({t})))}
+ <div class="hidePrint"><h3>الحركات المتأخرة</h3>${D.late.length?D.late.map(m=>`<p>${esc(name(m.busId))}، محطة ${esc(m.station)} — ${duration(m.entry,m.exit)} دقيقة مقابل هدف ${esc(m.target)}</p>`).join(""):"<p class='muted'>لا توجد حركات متأخرة.</p>"}
+ <h3>المشكلات المفتوحة المسجلة في التاريخ</h3>${D.open.length?D.open.map(i=>`<p>${esc(i.type)} — ${esc(name(i.busId))}: ${esc(i.description)}</p>`).join(""):"<p class='muted'>لا توجد مشكلات مفتوحة.</p>"}</div>`;
+ const body=[`تقرير خروج إنتاجية التشطيب — ${d}`,`إنتاجية اليوم (${D.prod.length}): ${J(D.prod)}`,`الدخول (${D.ent.length}): ${J(D.ent)}`,`الخروج (${D.ext.length}): ${J(D.ext)}`,`المتأخرة: ${D.late.length}`,`النواقص المفتوحة: ${ox("نقص")}`,"","الحركات المتأخرة:",...(D.late.length?D.late.map(m=>`- ${name(m.busId)} محطة ${m.station}: ${duration(m.entry,m.exit)} دقيقة، الهدف ${m.target}`):["- لا توجد"]),"","المشكلات المفتوحة:",...(D.open.length?D.open.map(i=>`- ${i.type}: ${name(i.busId)} — ${i.description}`):["- لا توجد"])];
+ $("sendReport").href=`mailto:${encodeURIComponent($("managerEmails").value.trim())}?subject=${encodeURIComponent("تقرير التشطيب اليومي "+d)}&body=${encodeURIComponent(body.join("\n"))}`
+}
+function copyText(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("تم النسخ")).catch(()=>prompt("انسخ النص:",t))}
+function monthData(ym){const n=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate(),R=[],A=db.archive&&db.archive[ym];for(let i=1;i<=n;i++){const d=ym+"-"+String(i).padStart(2,"0"),L=dayData(d);if(A&&!(L.prod.length||L.ent.length||L.ext.length)){const x=(A.R||[]).find(r=>r.i===i);if(x){R.push({d,i,ms:[],prodR:x.prodR||x.prod,prod:x.prod,ent:x.ent,ext:x.ext,late:Array(x.lateN||0).fill(0),open:[]});continue}}R.push({d,i,...L})}return R}
+function monthly(){
+ const ym=$("monthPick").value||today().slice(0,7);$("monthPick").value=ym;
+ const R=monthData(ym),sum=k=>R.reduce((s,r)=>s+r[k].length,0),prod=sum("prod"),act=R.filter(r=>r.prod.length||r.ent.length||r.ext.length),pd=R.filter(r=>r.prod.length);
+ const best=pd.length?pd.reduce((a,b)=>b.prod.length>a.prod.length?b:a):null,mx=Math.max(1,...R.map(r=>r.prod.length));
+ const iss=db.issues.filter(i=>(i.date||"").slice(0,7)===ym),models={};if(!iss.length&&db.archive&&db.archive[ym])for(let k=0;k<(db.archive[ym].issN||0);k++)iss.push({type:"نقص"});
+ R.forEach(r=>r.prodR.forEach(c=>{const b=db.buses.find(x=>x.code===c),k=(b&&b.model)||"بدون موديل";models[k]=(models[k]||0)+1}));
+ const mname=new Date(ym+"-01T12:00:00").toLocaleDateString("ar-EG",{month:"long",year:"numeric"});
+ const mets=[[prod,"إجمالي الإنتاج (تم التسليم)"],[pd.length?(prod/pd.length).toFixed(1):0,"متوسط يوم الإنتاج"],[best?best.prod.length:0,best?"أعلى يوم ("+best.i+")":"أعلى يوم"],[sum("ent"),"إجمالي الدخول"],[sum("ext"),"إجمالي الخروج"],[sum("late"),"حركات متأخرة"],[iss.filter(i=>i.type==="نقص").length,"نواقص"]];
+ $("monthReport").innerHTML=`<h3>${esc(mname)}</h3><div class="metrics">${mets.map(x=>`<div class="metric"><strong>${x[0]}</strong>${x[1]}</div>`).join("")}</div>
+ <h3>الإنتاج اليومي (تم التسليم)</h3><div class="mchart">${R.map(r=>`<div class="mcol" title="${r.d}: ${r.prod.length}"><span class="mv">${r.prod.length||""}</span><i style="height:${r.prod.length/mx*100}%"></i><span class="md">${r.i}</span></div>`).join("")}</div>
+ <h3>الإنتاج حسب الموديل</h3><div class="bars">${Object.keys(models).length?Object.entries(models).sort((a,b)=>b[1]-a[1]).map(a=>`<div class="row"><span>${esc(a[0])}</span><div class="track"><i style="width:${a[1]/Math.max(...Object.values(models))*100}%;background:#2E9E5B"></i></div><b>${a[1]}</b></div>`).join(""):"<p class='muted'>لا توجد بيانات.</p>"}</div>
+ <h3>تفاصيل الأيام</h3><div class="tablewrap"><table class="mtable"><colgroup><col style="width:15%"><col style="width:14%"><col style="width:9%"><col style="width:42%"><col style="width:10%"><col style="width:10%"></colgroup><thead><tr><th>اليوم</th><th>التاريخ</th><th>الإنتاج</th><th>أرقام الباصات (تم التسليم)</th><th>دخول</th><th>خروج</th></tr></thead><tbody>${act.map(r=>{const dn=new Date(r.d+"T12:00:00").toLocaleDateString("ar-EG",{weekday:"long"});return `<tr class="${new Date(r.d+"T12:00:00").getDay()===5?"fri":""}${best&&r.d===best.d?" best":""}"><td>${esc(dn)}</td><td class="n">${r.d}</td><td><b>${r.prod.length}</b></td><td class="nl">${esc(r.prod.join("، ")||"—")}</td><td>${r.ent.length}</td><td>${r.ext.length}</td></tr>`}).join("")||'<tr><td colspan="6" class="muted" style="padding:16px">لا توجد بيانات لهذا الشهر.</td></tr>'}</tbody><tfoot><tr><td colspan="2" class="n">الإجمالي</td><td><b>${prod}</b></td><td></td><td><b>${sum("ent")}</b></td><td><b>${sum("ext")}</b></td></tr></tfoot></table></div>`;
+ window._month={ym,mname,R,prod,act,sum}
+}
+let LOGO=null;
+function loadLogo(){const d=localStorage.getItem("MCV_LOGO");document.querySelectorAll(".repLogo").forEach(i=>{if(d){i.src=d;i.style.display="block"}else{i.removeAttribute("src");i.style.display="none"}});if(d){const im=new Image();im.onload=()=>{LOGO=im};im.src=d}else LOGO=null}
+(function(){const f=document.createElement("input");f.type="file";f.id="logoFile";f.accept="image/*";f.style.display="none";document.body.appendChild(f);
+document.querySelectorAll(".logoUp").forEach(b=>b.onclick=()=>f.click());
+document.querySelectorAll(".logoDel").forEach(b=>b.onclick=()=>{if(!localStorage.getItem("MCV_LOGO"))return;if(!confirm("حذف شعار الشركة؟"))return;localStorage.removeItem("MCV_LOGO");loadLogo();toast("تم حذف الشعار")});
+f.onchange=()=>{const file=f.files[0];f.value="";if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,600/im.width,300/im.height),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);try{localStorage.setItem("MCV_LOGO",c.toDataURL("image/png"))}catch(e){return alert("تعذر حفظ الشعار.")}loadLogo();toast("✔ تم حفظ الشعار")};im.onerror=()=>alert("الملف ليس صورة صالحة.");im.src=r.result};r.readAsDataURL(file)};
+loadLogo()})();
+$("copyNums").onclick=()=>{const d=$("reportDate").value||today(),D=dayData(d);copyText(`تقرير التشطيب ${d}\nإنتاجية اليوم (${D.prod.length}): ${J(D.prod)}\nالدخول (${D.ent.length}): ${J(D.ent)}\nالخروج (${D.ext.length}): ${J(D.ext)}`)};
+$("monthPick").onchange=monthly;
+$("monthCopy").onclick=()=>{monthly();const M=window._month;copyText(`ملخص ${M.mname}\nإجمالي الإنتاج: ${M.prod} باص\nدخول: ${M.sum("ent")} — خروج: ${M.sum("ext")}\n`+M.R.filter(r=>r.prod.length).map(r=>`يوم ${r.i}: ${r.prod.join("، ")}`).join("\n"))};
+$("monthCsv").onclick=()=>{monthly();const M=window._month,q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[["اليوم","التاريخ","الإنتاج","أرقام الباصات (تم التسليم)","دخول","خروج"].map(q).join(","),...M.act.map(r=>[r.i,r.d,r.prod.length,r.prod.join("، "),r.ent.length,r.ext.length].map(q).join(","))];const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\n")],{type:"text/csv;charset=utf-8"}));a.download=`monthly-${M.ym}.csv`;a.click()};
+$("reportDate").onchange=report;$("managerEmails").oninput=report;$("refreshReport").onclick=report;
+
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...db},null,2)],{type:"application/json"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=`MCV-backup-${today()}.json`;a.click();URL.revokeObjectURL(u)};
+$("importData").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.buses)||!Array.isArray(x.movements)||!Array.isArray(x.issues))throw Error("الملف غير صالح");if(confirm("سيتم استبدال البيانات الحالية"+(cloud&&cloud.session?" وسيُطبَّق ذلك على كل الأجهزة المرتبطة":"")+". متابعة؟")){db={buses:x.buses.map(norm),movements:x.movements,issues:x.issues.map(i=>({...i,type:"نقص"})),archive:x.archive||{},ckdLog:x.ckdLog||[],stT:x.stT||{},holidays:Array.isArray(x.holidays)?x.holidays:undefined};save();alert("تم الاستيراد")}}catch(err){alert("تعذر الاستيراد: "+err.message)}e.target.value=""};
+
+
+function renderAI(){
+ const t=today(), start=new Date(); start.setDate(start.getDate()-6); const from=ymd(start);
+ const recent=db.movements.filter(m=>m.entry&&dateOf(m.entry)>=from&&dateOf(m.entry)<=t);
+ const done=recent.filter(m=>m.exit&&duration(m.entry,m.exit)!==null);
+ const active=db.movements.filter(m=>m.entry&&!m.exit);
+ const overdue=active.filter(m=>moveInfo(m).over);
+ const delayed=done.filter(m=>moveInfo(m).late);
+ const todayDelivered=db.buses.filter(b=>b.deliv===t).length;
+ const target=2, achievement=Math.round(todayDelivered/target*100);
+ const openIssues=db.issues.filter(i=>i.status==="مفتوحة");
+ const rows=Array.from({length:11},(_,i)=>{
+   const n=i+1, a=done.filter(m=>Number(m.station)===n), l=a.filter(m=>moveInfo(m).late);
+   return {n,count:a.length,avg:a.length?Math.round(a.reduce((s,m)=>s+duration(m.entry,m.exit),0)/a.length):null,late:l.length,pct:a.length?Math.round(l.length/a.length*100):0};
+ });
+ const rank=rows.filter(x=>x.count).sort((a,b)=>b.pct-a.pct||b.late-a.late);
+ const worst=rank[0];
+ const stats=[
+  ["تسليم اليوم",todayDelivered+" / "+target,"#2E9E5B"],
+  ["تحقيق المستهدف",achievement+"%","#2F80ED"],
+  ["حركات مكتملة (7 أيام)",done.length,"#0B2545"],
+  ["نسبة التأخير",done.length?Math.round(delayed.length/done.length*100)+"%":"—","#D64545"],
+  ["تجاوزات نشطة الآن",overdue.length,"#D64545"],
+  ["نواقص مفتوحة",openIssues.length,"#F2994A"]
+ ];
+ $("aiStats").innerHTML=stats.map(x=>`<div class="issStat" style="--c:${x[2]}"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ $("aiStationRanking").innerHTML=rank.length?rank.slice(0,5).map((x,i)=>`<div class="item" style="padding:7px;border-bottom:1px solid var(--line)"><b>#${i+1} · محطة ${x.n}</b><div class="bar"><i style="--c:${x.pct>=40?'#D64545':x.pct>=20?'#F2994A':'#2E9E5B'};width:${x.pct}%"></i></div><span>${x.late} متأخرة من ${x.count} (${x.pct}%)</span></div>`).join(""):'<p class="muted">لا توجد حركات مكتملة كافية للتحليل خلال آخر 7 أيام.</p>';
+ const alerts=[];
+ overdue.forEach(m=>{const z=moveInfo(m);alerts.push(`الباص ${esc(name(m.busId))}: تجاوز هدف محطة ${esc(m.station)} بمقدار ${z.el-Number(m.target)} دقيقة.`)});
+ if(openIssues.length) alerts.push(`يوجد ${openIssues.length} نقص/مشكلة مفتوحة تحتاج متابعة وإغلاق.`);
+ if(worst&&worst.pct>=25) alerts.push(`محطة ${worst.n} لديها أعلى نسبة تأخير مسجلة (${worst.pct}%). راجع سبب التأخير وتوزيع العمل بها.`);
+ if(todayDelivered<target) alerts.push(`المتبقي لتحقيق مستهدف اليوم: ${target-todayDelivered} باص.`);
+ $("aiAlerts").innerHTML=alerts.length?alerts.map(x=>`<div class="note">⚠ ${x}</div>`).join(""):'<p class="muted">لا توجد تنبيهات حرجة حسب البيانات المسجلة حاليًا.</p>';
+ const rec=[];
+ if(worst&&worst.count) rec.push(`ابدأ مراجعة محطة ${worst.n} لأنها الأعلى في نسبة التأخير خلال آخر 7 أيام. افحص أسباب الانتظار وتوفر العمالة والخامات قبل زيادة الضغط عليها.`);
+ if(overdue.length) rec.push(`تابع ${overdue.length} حركة تجاوزت الزمن المستهدف الآن، وحدد سبب كل تجاوز قبل نقل الباص للمحطة التالية.`);
+ if(openIssues.length) rec.push(`رتّب اجتماع متابعة قصير للنواقص المفتوحة (${openIssues.length}) وحدد مسؤولًا وموعد إغلاق لكل نقص.`);
+ if(done.length&&delayed.length===0) rec.push('الحركات المكتملة المسجلة خلال آخر 7 أيام لم تتجاوز أهدافها؛ حافظ على تسجيل وقت الدخول والخروج بدقة.');
+ if(!done.length) rec.push('سجّل وقت الدخول والخروج والهدف الزمني لكل محطة؛ لن يستطيع التحليل حساب متوسطات موثوقة بدون حركات مكتملة.');
+ if(todayDelivered<target) rec.push(`راجع الباصات القريبة من الاستلام النهائي لتحديد إمكانية استكمال المستهدف اليوم (${target} باص).`);
+ $("aiRecommendations").innerHTML=rec.map((x,i)=>`<div class="item" style="padding:8px;border-bottom:1px solid var(--line)"><b>${i+1}.</b> ${x}</div>`).join("");
+ $("aiStationTable").innerHTML=rows.map(x=>`<tr><td>${x.n}</td><td>${x.count}</td><td>${x.avg===null?'—':x.avg+' دقيقة'}</td><td>${x.late}</td><td>${x.count?x.pct+'%':'—'}</td></tr>`).join("");
+ $("aiUpdated").textContent="آخر تحديث: "+new Date().toLocaleString("ar-EG")+" · فترة التحليل: "+from+" إلى "+t;
+}
+
+function render(){renderBusAdd();renderBoard();renderTests();renderBdi();renderBdi2();renderCkd();fillBuses();renderHome();renderAI();renderBuses();renderMoves();renderIssues();if(!$("reports").classList.contains("hidden"))report();if(!$("monthly").classList.contains("hidden"))monthly()}
+$("busDate").value=today();$("issueDate").value=today();$("reportDate").value=today();$("monthPick").value=today().slice(0,7);
+$("runAiAnalysis").onclick=renderAI;
+const nb=$("notifBtn");if("Notification"in window&&Notification.permission==="default"){nb.classList.remove("hidden");nb.onclick=()=>Notification.requestPermission().then(()=>nb.classList.add("hidden"))}
+
+const CFG="MCV_CLOUD_CFG",SNAP="MCV_SYNC_SNAP",TABLES=["buses","movements","issues"];
+let cloud=null,snap={},syncing=false,again=false,stimer=null,pendingRender=false,cErr="";
+try{cloud=JSON.parse(localStorage.getItem(CFG))}catch{}
+try{snap=JSON.parse(localStorage.getItem(SNAP))||{}}catch{}
+const cj=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+const cfgOk=()=>!!(cloud&&cloud.url&&cloud.key&&cloud.session);
+const saveCfg=()=>{if(cloud)localStorage.setItem(CFG,JSON.stringify(cloud));else localStorage.removeItem(CFG)};
+const saveSnap=()=>{try{localStorage.setItem(SNAP,JSON.stringify(snap))}catch{}};
+function cstat(t){$("cloudBtn").textContent=t}
+function cstatus(){cstat(!cloud?"☁ ربط الفريق":!cloud.session?"⚠ سجّل الدخول":cErr?"⚠ خطأ مزامنة":"☁ متصل · "+new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"}))}
+async function tokenReq(grant,body){const r=await fetch(cloud.url+"/auth/v1/token?grant_type="+grant,{method:"POST",headers:{apikey:cloud.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));return {r,j}}
+async function login(pass){const {r,j}=await tokenReq("password",{email:cloud.email,password:pass});if(!r.ok)throw new Error(r.status===400?"البريد أو كلمة السر غير صحيحة":(j.error_description||j.msg||"فشل تسجيل الدخول"));cloud.session={at:j.access_token,rt:j.refresh_token};saveCfg()}
+async function refreshTok(){const {r,j}=await tokenReq("refresh_token",{refresh_token:cloud.session.rt});if(!r.ok){cloud.session=null;saveCfg();cstatus();throw new Error("انتهت الجلسة، أعد إدخال كلمة السر")}cloud.session={at:j.access_token,rt:j.refresh_token};saveCfg()}
+async function api(path,opt={},retry=true){const r=await fetch(cloud.url+"/rest/v1/"+path,{...opt,headers:{apikey:cloud.key,Authorization:"Bearer "+cloud.session.at,"Content-Type":"application/json",...(opt.headers||{})}});
+ if(r.status===401&&retry){await refreshTok();return api(path,opt,false)}
+ if(!r.ok){let m="";try{m=(await r.json()).message}catch{}throw new Error(m||("خطأ "+r.status))}
+ const t=await r.text();return t?JSON.parse(t):null}
+async function fetchAll(t){let out=[],o=0;for(;;){const p=await api(t+"?select=id,data&order=id&limit=500&offset="+o);out=out.concat(p||[]);if(!p||p.length<500)return out;o+=500}}
+const typing=()=>{const a=document.activeElement;return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
+async function syncTable(t){
+ const rows=await fetchAll(t),remote=new Map(rows.map(r=>[r.id,cj(r.data)])),s=snap[t]||{},local=new Map(db[t].map(x=>[x.id,x]));
+ const out=[],push=[],del=[];let changed=false;
+ for(const id of new Set([...remote.keys(),...local.keys(),...Object.keys(s)])){
+  const L=local.get(id),Ls=L?cj(L):null,R=remote.has(id)?remote.get(id):null,S=s[id]!==undefined?s[id]:null;
+  if(L&&R!==null){if(Ls===S&&R!==S){out.push(JSON.parse(R));changed=true}else{out.push(L);if(Ls!==R)push.push(L)}}
+  else if(L){if(S!==null&&Ls===S){changed=true}else{out.push(L);push.push(L)}}
+  else if(R!==null){if(S!==null&&R===S)del.push(id);else{out.push(JSON.parse(R));changed=true}}
+ }
+ db[t]=out;if(t==="buses")db.buses.forEach(norm);
+ if(changed){try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}pendingRender=true}
+ for(let i=0;i<push.length;i+=15)await api(t+"?on_conflict=id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(push.slice(i,i+15).map(x=>({id:x.id,data:x,updated_at:new Date().toISOString()})))});
+ for(let i=0;i<del.length;i+=50)await api(t+"?id=in."+encodeURIComponent("("+del.slice(i,i+50).map(x=>'"'+x+'"').join(",")+")"),{method:"DELETE",headers:{Prefer:"return=minimal"}});
+ const ns={};out.forEach(x=>ns[x.id]=cj(x));snap[t]=ns;saveSnap();
+}
+async function syncNow(){
+ if(!cfgOk())return;if(syncing){again=true;return}
+ if(navigator.onLine===false){cstat("☁ بدون اتصال");return}
+ syncing=true;cstat("☁ جارٍ المزامنة…");
+ try{for(const t of TABLES)await syncTable(t);cErr=""}catch(e){cErr=e.message||"خطأ"}
+ syncing=false;
+ if(pendingRender&&!typing()){pendingRender=false;render()}
+ cstatus();if($("cloudState"))$("cloudState").textContent=cErr?"آخر خطأ: "+cErr:(cloud&&cloud.session?"✔ مربوط. آخر مزامنة: "+new Date().toLocaleTimeString("ar-EG"):"");
+ if(again){again=false;scheduleSync()}
+}
+function scheduleSync(){if(!cfgOk())return;clearTimeout(stimer);stimer=setTimeout(syncNow,1200)}
+function openCloud(){const m=$("cloudModal");m.classList.remove("hidden");$("cUrl").value=cloud?cloud.url:"";$("cKey").value=cloud?cloud.key:"";$("cMail").value=cloud&&cloud.email?cloud.email:"team@mcv.local";$("cPass").value="";
+ const on=cfgOk();$("cSyncNow").classList.toggle("hidden",!on);$("cOut").classList.toggle("hidden",!cloud);$("cConnect").textContent=on?"🔑 إعادة تسجيل الدخول":"🔗 ربط ومزامنة";
+ $("cloudState").textContent=on?"✔ مربوط بخادم الفريق."+(cErr?" آخر خطأ: "+cErr:""):cloud?"الجلسة منتهية، أدخل كلمة السر.":"أدخل بيانات مشروع Supabase وكلمة سر الفريق."}
+const keyBad=k=>{if(/^sb_secret_/.test(k))return true;try{return JSON.parse(atob(k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role==="service_role"}catch{return false}};
+$("cloudBtn").onclick=openCloud;$("cClose").onclick=()=>$("cloudModal").classList.add("hidden");
+$("cConnect").onclick=async()=>{const url=$("cUrl").value.trim().replace(/\/+$/,""),key=$("cKey").value.trim(),email=$("cMail").value.trim(),pass=$("cPass").value;
+ if(!/^https:\/\/.+/.test(url)||!key||!email||!pass)return alert("أكمل الرابط والمفتاح والبريد وكلمة السر");
+ if(keyBad(key))return alert("هذا مفتاح سري (service_role). استخدم المفتاح العام فقط.");
+ const prev=cloud;cloud={url,key,email};if(prev&&prev.url!==url){snap={};saveSnap()}
+ try{await login(pass)}catch(e){cloud=prev;return alert(e.message)}
+ $("cPass").value="";$("cloudModal").classList.add("hidden");toast("جارٍ المزامنة الأولى…");await syncNow();toast(cErr?"تم الربط لكن حدث خطأ: "+cErr:"✔ تم الربط والمزامنة")};
+$("cSyncNow").onclick=async()=>{await syncNow();toast(cErr?"خطأ: "+cErr:"✔ تمت المزامنة")};
+$("cOut").onclick=()=>{if(!confirm("قطع الربط؟ بياناتك تبقى على هذا الجهاز، ولن تتم المزامنة."))return;cloud=null;snap={};saveCfg();saveSnap();$("cloudModal").classList.add("hidden");cstatus()};
+setInterval(syncNow,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncNow()});if(window.addEventListener)window.addEventListener("online",syncNow);
+cstatus();syncNow();
+
+const PW=1588,PH=2246,PM=90,PFONT=(w,s)=>`${w} ${s}px Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif`;
+function drawReport(d){
+ const D=dayData(d),pages=[];let cv,cx,y;
+ const rr=(x,yy,w,hh,r,f)=>{cx.beginPath();cx.moveTo(x+r,yy);cx.lineTo(x+w-r,yy);cx.arcTo(x+w,yy,x+w,yy+r,r);cx.lineTo(x+w,yy+hh-r);cx.arcTo(x+w,yy+hh,x+w-r,yy+hh,r);cx.lineTo(x+r,yy+hh);cx.arcTo(x,yy+hh,x,yy+hh-r,r);cx.lineTo(x,yy+r);cx.arcTo(x,yy,x+r,yy,r);cx.closePath();cx.fillStyle=f;cx.fill()};
+ const txt=(s,x,yy,font,color,al)=>{cx.font=font;cx.fillStyle=color;cx.textAlign=al||"right";cx.fillText(String(s),x,yy)};
+ const dateTxt=new Date(d+"T12:00:00").toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ function newPage(){cv=document.createElement("canvas");cv.width=PW;cv.height=PH;cx=cv.getContext("2d");cx.fillStyle="#ffffff";cx.fillRect(0,0,PW,PH);cx.direction="rtl";cx.textBaseline="middle";pages.push(cv);
+  if(pages.length===1){cx.fillStyle="#0B2545";cx.fillRect(0,0,PW,260);if(LOGO){const ar=LOGO.width/LOGO.height,h=Math.min(160,380/ar),w=h*ar;rr(PM,30,w+40,200,20,"#ffffff");cx.drawImage(LOGO,PM+20,30+(200-h)/2,w,h)}txt("تقرير خروج إنتاجية التشطيب",PW-PM,100,PFONT("700",62),"#ffffff");txt(dateTxt,PW-PM,185,PFONT("400",36),"#9CC4F5");y=310}
+  else{txt("تقرير التشطيب اليومي — "+d,PW-PM,PM,PFONT("700",30),"#6b7a90");cx.fillStyle="#dde4ee";cx.fillRect(PM,PM+34,PW-2*PM,3);y=PM+80}}
+ const need=h=>{if(y+h>PH-PM-70)newPage()};
+ const wrap=(s,font,maxW)=>{cx.font=font;const ws=String(s).split(/\s+/),L=[];let cur="";for(const w of ws){const t=cur?cur+" "+w:w;if(cx.measureText(t).width>maxW&&cur){L.push(cur);cur=w}else cur=t}if(cur)L.push(cur);return L};
+ const para=(s,o={})=>{const size=o.size||32,f=PFONT(o.w||"400",size);wrap(s,f,PW-2*PM-(o.indent||0)).forEach(l=>{need(size*1.8);txt(l,PW-PM-(o.indent||0),y+size*.9,f,o.color||"#1b2a41");y+=size*1.8})};
+ const title=s=>{need(150);y+=30;cx.fillStyle="#2F80ED";cx.fillRect(PW-PM-10,y,10,50);txt(s,PW-PM-30,y+25,PFONT("700",40),"#0B2545");y+=50+24};
+ function chips(arr,bg,fg){if(!arr.length){para("لا يوجد",{color:"#6b7a90"});return}const hh=60,gap=14;let x=PW-PM;need(hh+gap);cx.font=PFONT("700",32);
+  for(const t of arr){const w=cx.measureText(String(t)).width+50;if(x-w<PM){x=PW-PM;y+=hh+gap}if(y+hh>PH-PM-70){newPage();x=PW-PM;cx.font=PFONT("700",32)}rr(x-w,y,w,hh,30,bg);txt(t,x-w/2,y+hh/2+2,PFONT("700",32),fg,"center");x-=w+gap}y+=hh+gap+6}
+ newPage();
+ const inT=db.buses.filter(b=>b.status==="في الاختبارات").length,bw=(PW-2*PM-4*18)/5,mets=[[D.prod.length,"إنتاجية اليوم","#2E9E5B"],[D.ent.length,"دخول","#2F80ED"],[D.ext.length,"خروج","#2F80ED"],[D.late.length,"حركات متأخرة","#F2994A"],[D.open.length,"نواقص مفتوحة","#D64545"]];
+ mets.forEach((m,i)=>{const x=PW-PM-(i+1)*bw-i*18;rr(x,y,bw,190,22,"#F4F6FA");cx.fillStyle=m[2];cx.fillRect(x+bw*.3,y,bw*.4,8);txt(m[0],x+bw/2,y+84,PFONT("800",80),m[2],"center");txt(m[1],x+bw/2,y+156,PFONT("600",27),"#6b7a90","center")});y+=190+10;
+ title("إنتاجية اليوم — تم التسليم ("+D.prod.length+")");chips(D.prod,"#e4f4ea","#1f7a45");
+ title("الدخول ("+D.ent.length+")");chips(D.ent,"#e3eeff","#1f5fc4");
+ title("الخروج ("+D.ext.length+")");chips(D.ext,"#e3eeff","#1f5fc4");
+ title("الحركات المتأخرة ("+D.late.length+")");
+ if(D.late.length)D.late.forEach(m=>para("• باص "+name(m.busId)+" — محطة "+m.station+" — "+duration(m.entry,m.exit)+" دقيقة مقابل هدف "+m.target+" دقيقة"));else para("لا توجد حركات متأخرة.",{color:"#6b7a90"});
+ title("النواقص المفتوحة ("+D.open.length+")");
+ if(D.open.length)D.open.forEach(i=>para("• باص "+name(i.busId)+(i.code?" ["+i.code+"]":"")+(i.station?" — محطة "+i.station:"")+": "+i.description));else para("لا توجد نواقص مفتوحة.",{color:"#6b7a90"});
+ const sent=db.buses.filter(b=>dateOf(b.testSent)===d),tr=(b,k)=>(b.tests&&b.tests[k]&&b.tests[k].r)||"قيد الاختبار";
+ title("اختبار الطريق والمياه ("+sent.length+" أُرسلت · "+inT+" في الاختبارات الآن)");
+ if(sent.length)sent.forEach(b=>para("• باص "+b.code+" — الطريق: "+tr(b,"road")+" · المياه: "+tr(b,"water")));else para("لم يُرسل باص للاختبارات في هذا اليوم.",{color:"#6b7a90"});
+ pages.forEach((p,i)=>{cx=p.getContext("2d");cx.direction="rtl";cx.textBaseline="middle";cx.fillStyle="#dde4ee";cx.fillRect(PM,PH-PM-30,PW-2*PM,2);txt("خروج إنتاجية التشطيب",PW-PM,PH-PM+10,PFONT("400",26),"#6b7a90");txt((i+1)+" / "+pages.length,PM,PH-PM+10,PFONT("400",26),"#6b7a90","left")});
+ return pages}
+function buildPdf(pages){
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=x=>{const u=typeof x==="string"?enc.encode(x):x;parts.push(u);len+=u.length};
+ const obj=(n,fn)=>{offs[n]=len;push(n+" 0 obj\n");fn();push("\nendobj\n")};
+ const jpg=cv=>{const b=atob(cv.toDataURL("image/jpeg",.88).split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+ push("%PDF-1.4\n");
+ obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>push("<< /Type /Pages /Count "+pages.length+" /Kids ["+pages.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>"));
+ pages.forEach((cv,i)=>{const p=3+3*i,c=p+1,im=p+2,data=jpg(cv),cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+  obj(p,()=>push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+im+" 0 R >> >> /Contents "+c+" 0 R >>"));
+  obj(c,()=>push("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream"));
+  obj(im,()=>{push("<< /Type /XObject /Subtype /Image /Width "+cv.width+" /Height "+cv.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+data.length+" >>\nstream\n");push(data);push("\nendstream")})});
+ const n=3+3*pages.length,xo=len;push("xref\n0 "+n+"\n0000000000 65535 f \n");
+ for(let i=1;i<n;i++)push(String(offs[i]).padStart(10,"0")+" 00000 n \n");
+ push("trailer\n<< /Size "+n+" /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF");
+ return new Blob(parts,{type:"application/pdf"})}
+async function sharePdf(download){
+ const d=$("reportDate").value||today();toast("جارٍ تجهيز PDF…");await new Promise(r=>setTimeout(r,60));
+ let blob;try{blob=buildPdf(drawReport(d))}catch(e){return alert("تعذر إنشاء PDF: "+e.message)}
+ const name="MCV-report-"+d+".pdf";
+ if(!download&&navigator.canShare&&typeof File==="function"){const file=new File([blob],name,{type:"application/pdf"});if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"تقرير التشطيب اليومي "+d});return}catch(e){if(e&&e.name==="AbortError")return}}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000);toast("تم تنزيل PDF")}
+$("pdfShare").onclick=()=>sharePdf(false);$("pdfDown").onclick=()=>sharePdf(true);
+render();setInterval(()=>{renderHome();renderMoves();renderBoard()},60000);
+
+
+
+/* ===== الصلاحيات: عامل / مشرف / مدير ===== */
+(function(){
+const RK="MCV_LV",RT="MCV_ROLE_T",IDLE=30*60*1000,SUPK="MCV_SUP_PW";
+const hasPw=()=>!!localStorage.getItem(PWK);
+const lv=()=>{if(!hasPw())return 2;const v=+sessionStorage.getItem(RK)||0;if(v>0&&Date.now()-(+sessionStorage.getItem(RT)||0)>IDLE){sessionStorage.removeItem(RK);return 0}return v};
+window.userLevel=lv;
+const NM=["👷 عامل","🛡 مشرف","👑 مدير"];
+function paint(){const l=lv(),b=$("roleBtn");document.body.classList.remove("lv0","lv1","lv2");document.body.classList.add("lv"+l);b.className="pill lv"+l;b.textContent=!hasPw()?"👑 مدير (الصلاحيات غير مفعّلة)":NM[l]}
+function touch(){if(hasPw()&&(+sessionStorage.getItem(RK)||0)>0)sessionStorage.setItem(RT,String(Date.now()))}
+function denied(need){alert("🔒 هذه العملية تحتاج صلاحية "+(need===2?"المدير":"المشرف أو المدير")+".\nاضغط على شارة الدور في الأعلى وأدخل كلمة المرور.");try{render()}catch(e){}}
+const guard=(f,need)=>function(...a){if(lv()<need){denied(need);return}touch();return f.apply(this,a)};
+const deny11=()=>{alert("🔒 المحطة 11 (مراجعة الجودة والخروج النهائي) للمدير فقط.");try{render()}catch(e){}};
+const mvSt=id=>{const m=db.movements.find(x=>x.id===id);return m?parseInt(m.station):NaN};
+["bdiOk", "bdiBack", "bdiUndo", "ckdOkSet", "ok11Set", "qokSet", "setQual", "regCloseIssue", "regReopenIssue", "closeIssue", "delIssue", "editIssue", "regEditIssue", "ckdDel", "delBus", "holDel", "editBus", "sendTest", "testSet", "bdiSend", "setLoc", "partsSet", "partsInstalled", "setStT"].forEach(n=>{if(typeof window[n]==="function")window[n]=guard(window[n],2)});
+{const f=window.ok8Set;if(f)window.ok8Set=guard(f,1)}
+{const f=window.exitNow;window.exitNow=guard(function(id){if(lv()<2&&mvSt(id)===11)return deny11();return f.call(this,id)},1)}
+{const f=window.delMove;window.delMove=guard(function(id){if(lv()<2&&mvSt(id)===11)return deny11();return f.call(this,id)},1)}
+{const f=window.quickNext;window.quickNext=guard(function(id){if(lv()<2&&(mvSt(id)===11||mvSt(id)===10))return deny11();return f.call(this,id)},1)}
+{const f=window.nextStation;window.nextStation=guard(function(id){if(lv()<2&&mvSt(id)===11)return deny11();const op=window.prompt;let bad=false;window.prompt=function(m,d){const r=op.call(window,m,d);if(lv()<2&&/المحطة التالية/.test(m||"")&&parseInt(r)===11){bad=true;return null}return r};try{return f.call(this,id)}finally{window.prompt=op;if(bad)deny11()}},1)}
+{const g=$("qGo"),f=g.onclick;g.onclick=guard(function(){if(lv()<2&&Number($("qSt").value)===11)return deny11();return f.apply(this,arguments)},1)}
+["busSaveOpen","ckdAdd"].forEach(id=>{const e=$(id);if(e&&e.onclick)e.onclick=guard(e.onclick,1)});
+["holAdd","holReset","wipeAll","wipeFull","newMonth","ckdReset","wipePw","issueToggle"].forEach(id=>{const e=$(id);if(e&&e.onclick)e.onclick=guard(e.onclick,2)});
+{const e=$("importData");if(e&&e.onchange){const f=e.onchange;e.onchange=function(ev){if(lv()<2){ev.target.value="";denied(2);return}return f.call(this,ev)}}}
+$("supPw").onclick=guard(async()=>{if(await setPw(SUPK))toast("✔ تم حفظ كلمة مرور المشرف")},2);
+$("roleBtn").onclick=async()=>{
+ if(!hasPw()){if(!confirm("تفعيل نظام الصلاحيات؟\nستعيّن كلمة مرور المدير. بعدها يدخل كل من يفتح التطبيق كعامل، ولا يرتقي إلا بكلمة مرور (مدير أو مشرف)."))return;if(await setPw()){sessionStorage.setItem(RK,"2");touch();paint();toast("✔ تم التفعيل — أنت المدير. يمكنك تعيين كلمة مرور المشرف من الصفحة الرئيسية")}return}
+ if(lv()>0){if(confirm("الخروج والعمل كعامل؟")){sessionStorage.removeItem(RK);paint();try{render()}catch(e){}toast("👷 أنت الآن عامل")}return}
+ if(Date.now()<pwLock){alert("محاولات كثيرة خاطئة. انتظر دقيقة.");return}
+ const p=await askPw("أدخل كلمة مرور المدير أو المشرف:");if(p===null)return;const h=await sha("MCV|"+p);
+ let L=0;if(h===localStorage.getItem(PWK))L=2;else if(localStorage.getItem(SUPK)&&h===localStorage.getItem(SUPK))L=1;
+ if(!L){pwFails++;if(pwFails>=3){pwFails=0;pwLock=Date.now()+60000}alert("كلمة المرور غير صحيحة.");return}
+ pwFails=0;sessionStorage.setItem(RK,String(L));touch();paint();try{render()}catch(e){}toast(L===2?"👑 أهلاً بالمدير":"🛡 أهلاً بالمشرف")};
+document.addEventListener("pointerdown",touch,true);setInterval(paint,20000);paint();
+})();
+
+})();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+<button type="button" id="toTop" aria-label="للأعلى">▲</button>
+<script>
+(()=>{
+const R=document.documentElement,K="MCV_THEME",LP="MCV_LAST_PAGE";
+const sys=()=>matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+let th=localStorage.getItem(K)||sys();
+const meta=document.querySelector('meta[name=theme-color]');
+function apply(){R.dataset.theme=th;meta&&(meta.content=th==="dark"?"#0a1830":"#0B2545");const b=document.getElementById("themeBtn");if(b)b.textContent=th==="dark"?"☀ فاتح":"🌙 داكن"}
+const hl=document.querySelector(".hl");
+if(hl){const b=document.createElement("button");b.type="button";b.id="themeBtn";b.className="themeBtn";b.onclick=()=>{th=th==="dark"?"light":"dark";localStorage.setItem(K,th);apply()};hl.prepend(b);
+ const c=document.createElement("span");c.className="pill";c.id="hclock";hl.insertBefore(c,hl.children[1]);const t=()=>c.textContent=new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});t();setInterval(t,15000);
+ let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;const i=document.createElement("button");i.type="button";i.className="instBtn";i.textContent="⬇ تثبيت";i.onclick=async()=>{dp.prompt();await dp.userChoice;i.remove()};hl.append(i)})}
+apply();
+const nb=document.getElementById("netBar"),net=()=>nb.classList.toggle("on",navigator.onLine===false);addEventListener("online",net);addEventListener("offline",net);net();
+const navs=[...document.querySelectorAll("nav button")];
+navs.forEach(b=>{b.setAttribute("role","tab");b.addEventListener("click",()=>{localStorage.setItem(LP,b.dataset.page);history.replaceState(null,"","#"+b.dataset.page)})});
+const want=(location.hash||"").slice(1)||localStorage.getItem(LP);const tb=navs.find(b=>b.dataset.page===want);if(tb&&want!=="home")tb.click();
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName)||e.ctrlKey||e.metaKey||e.altKey)return;const n=parseInt(e.key);if(n>=1&&n<=navs.length)navs[n-1].click();if(e.key==="/"){const s=document.querySelector(".page:not(.hidden) input[type=search],.page:not(.hidden) input[id$=Search]");if(s){e.preventDefault();s.focus()}}});
+const tt=document.getElementById("toTop");addEventListener("scroll",()=>tt.classList.toggle("on",scrollY>500),{passive:true});tt.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll("button:not([type])").forEach(b=>b.type="submit");
+
+})();
+</script>
+</body>
+</html>
